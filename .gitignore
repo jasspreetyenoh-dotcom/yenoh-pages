@@ -1,0 +1,4 @@
+node_modules/
+public/samples.json
+.vercel/
+.env*

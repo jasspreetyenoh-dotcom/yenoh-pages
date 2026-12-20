@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Website sample · Yenoh</title>
+  <link rel="icon" href="/favicon.png">
+  <link rel="stylesheet" href="/viewer.css">
+  <script src="/viewer.js" defer></script>
+</head>
+<body>
+  <!-- Shown while Desk is asked whether this link may be opened -->
+  <div class="screen" id="loading">
+    <img src="/yenoh-logo.png" alt="Yenoh" class="screen-logo">
+    <p class="muted">Opening your sample…</p>
+  </div>
+
+  <!-- PIN lock -->
+  <div class="screen" id="pin" hidden>
+    <form class="panel" id="pin-form">
+      <img src="/yenoh-logo.png" alt="Yenoh" class="screen-logo">
+      <h1 data-title>Website sample</h1>
+      <p class="muted">Enter the PIN Yenoh sent you to open this sample.</p>
+      <input id="pin-input" name="pin" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="20" required aria-label="PIN">
+      <p class="err" id="pin-err" hidden></p>
+      <button class="btn" type="submit">Open sample</button>
+    </form>
+  </div>
+
+  <!-- Switched off, expired, not found, or Desk could not be reached -->
+  <div class="screen" id="message" hidden>
+    <div class="panel">
+      <img src="/yenoh-logo.png" alt="Yenoh" class="screen-logo">
+      <h1 id="message-title"></h1>
+      <p class="muted" id="message-text"></p>
+      <a class="btn" id="message-wa" href="#" target="_blank" rel="noopener">Message Yenoh on WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- The sample itself -->
+  <div id="app" hidden>
+    <header class="bar">
+      <a href="https://yenoh.in" target="_blank" rel="noopener" class="bar-brand" title="Made by Yenoh">
+        <img src="/yenoh-logo.png" alt="Yenoh">
+      </a>
+      <div class="bar-title">
+        <span class="tag">Sample</span>
+        <b data-title>Website sample</b>
+      </div>
+
+      <div class="devices" role="group" aria-label="Preview size">
+        <button type="button" data-device="desktop" class="on" title="Desktop">
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span>Desktop</span>
+        </button>
+        <button type="button" data-device="tablet" title="Tablet">
+          <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Tablet</span>
+        </button>
+        <button type="button" data-device="phone" title="Mobile">
+          <svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span>Mobile</span>
+        </button>
+      </div>
+
+      <div class="bar-actions">
+        <button type="button" class="btn-bar" id="comment-btn" title="Leave feedback">
+          <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+          <span>Feedback</span><em id="comment-count" hidden>0</em>
+        </button>
+        <button type="button" class="btn-bar yellow" id="approve-btn" title="Approve this design">
+          <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Approve</span>
+        </button>
+        <a class="btn-bar wa" id="wa-btn" href="#" target="_blank" rel="noopener" title="Message Yenoh on WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="hint" id="hint" hidden>
+      <span>Click anywhere on the page to pin a note there.</span>
+      <button type="button" class="linkbtn" id="general-btn">Or write a general note</button>
+      <button type="button" class="linkbtn" id="hint-done">Done</button>
+    </div>
+
+    <main class="stage" id="stage">
+      <div class="frame-wrap" id="frame-wrap">
+        <iframe id="frame" title="Website sample"></iframe>
+      </div>
+
+      <aside class="drawer" id="drawer" hidden>
+        <div class="drawer-head">
+          <h2>Feedback</h2>
+          <button type="button" class="x" id="drawer-close" aria-label="Close">×</button>
+        </div>
+        <p class="muted small" id="drawer-empty">No notes yet. Click <b>Feedback</b>, then click on the page where you want a change.</p>
+        <ol class="notes" id="notes"></ol>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Note form, placed where the client clicked -->
+  <form class="pop" id="note-form" hidden>
+    <label for="note-text" class="small" id="note-where">Your note</label>
+    <textarea id="note-text" maxlength="2000" rows="3" required placeholder="What should change here?"></textarea>
+    <input id="note-name" type="text" maxlength="80" placeholder="Your name" required>
+    <div class="pop-actions">
+      <button type="button" class="linkbtn" id="note-cancel">Cancel</button>
+      <button type="submit" class="btn btn-sm">Save note</button>
+    </div>
+    <p class="err small" id="note-err" hidden></p>
+  </form>
+
+  <!-- Approve -->
+  <div class="modal" id="approve-modal" hidden>
+    <form class="panel" id="approve-form">
+      <h2>Approve this design?</h2>
+      <p class="muted">This tells Yenoh you are happy with the design and we can go ahead.</p>
+      <input id="approve-name" type="text" maxlength="80" placeholder="Your name" required>
+      <textarea id="approve-note" maxlength="1000" rows="2" placeholder="Anything to add? (optional)"></textarea>
+      <p class="err small" id="approve-err" hidden></p>
+      <div class="pop-actions">
+        <button type="button" class="linkbtn" id="approve-cancel">Not yet</button>
+        <button type="submit" class="btn">Yes, approve</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+</body>
+</html>

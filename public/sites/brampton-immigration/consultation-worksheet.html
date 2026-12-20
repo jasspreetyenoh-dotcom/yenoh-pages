@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consultation worksheet | Brampton Immigration Consultancy</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="guide.js"></script>
+  <style>
+    body { padding: 0; }
+    .worksheet { max-width: 48rem; margin: auto; padding: 1.5rem clamp(1rem, 5vw, 2.5rem) 3rem; }
+    .worksheet-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.7rem; }
+    .worksheet h1 { font: 400 clamp(2.6rem, 7vw, 4.6rem)/.98 var(--display); }
+    .worksheet h1 + p { margin: .65rem 0 1.3rem; color: var(--muted); }
+    .worksheet section { border-top: 1px solid var(--line); padding: .7rem 0; break-inside: avoid; }
+    .worksheet h2 { font: 800 1.05rem/1.35 var(--heading); letter-spacing: -.02em; }
+    .worksheet section p { color: var(--muted); margin-top: .25rem; font-size: .9rem; }
+    .worksheet ol { margin: .35rem 0 0; padding-left: 1.2rem; font-size: .9rem; }
+    .writing-line { height: 1.6rem; border-bottom: 1px solid #a8aca4; }
+    .worksheet-contact { margin-top: 1.25rem; font-size: .9rem; }
+    @page { margin: 14mm; }
+    @media print {
+      body { background: white; }
+      .worksheet { max-width: none; padding: 0; }
+      .worksheet-top { margin-bottom: .6rem; }
+      .worksheet h1 { font-size: 32pt; }
+      .worksheet section { padding: .45rem 0; }
+      .writing-line { height: 1.15rem; }
+      .screen-only { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="worksheet">
+    <div class="worksheet-top">
+      <a class="logo" href="index.html"><img src="assets/brampton-logo.png" alt="Brampton Immigration Consultancy" width="1024" height="529"></a>
+      <div class="actions screen-only">
+        <a class="inline-link" href="index.html#prepare-title">Back to the checklist</a>
+        <button class="button button-forest" id="print" type="button">Print or save as PDF</button>
+      </div>
+    </div>
+    <h1>My consultation worksheet</h1>
+    <p>Use this page to prepare notes for your conversation with Brampton Immigration Consultancy.</p>
+    <section id="worksheet-guide" hidden>
+      <h2 id="worksheet-topic"></h2>
+      <ol id="worksheet-prompts"></ol>
+    </section>
+    <section>
+      <h2>My plans for Canada</h2>
+      <p>What would I like to do, where, and by when?</p>
+      <div class="writing-line" aria-hidden="true"></div><div class="writing-line" aria-hidden="true"></div>
+    </section>
+    <section>
+      <h2>My current situation</h2>
+      <p>Where am I living? What status or permit do I currently hold, if any?</p>
+      <div class="writing-line" aria-hidden="true"></div><div class="writing-line" aria-hidden="true"></div>
+    </section>
+    <section>
+      <h2>What I’ve done so far</h2>
+      <p>Which applications, admission steps, or conversations have I already started?</p>
+      <div class="writing-line" aria-hidden="true"></div><div class="writing-line" aria-hidden="true"></div>
+    </section>
+    <section>
+      <h2>Dates and questions to raise</h2>
+      <p>Any expiry dates, deadlines, or questions I want answered during the appointment?</p>
+      <div class="writing-line" aria-hidden="true"></div><div class="writing-line" aria-hidden="true"></div>
+    </section>
+    <section>
+      <h2>Notes from my appointment</h2>
+      <p>What did we agree I should do next?</p>
+      <div class="writing-line" aria-hidden="true"></div><div class="writing-line" aria-hidden="true"></div>
+    </section>
+    <p class="worksheet-contact">Brampton Immigration Consultancy · <a href="tel:+14379930000">+1 (437) 993-0000</a></p>
+  </main>
+  <script>
+    document.querySelector('#print').addEventListener('click', () => window.print());
+    const goal = new URLSearchParams(window.location.search).get('goal');
+    const guide = consultationGuides.get(goal);
+    if (guide) {
+      document.querySelector('#worksheet-topic').textContent = guide.title + ' · Questions to ask';
+      const prompts = document.querySelector('#worksheet-prompts');
+      for (const prompt of guide.prompts) {
+        const item = document.createElement('li');
+        item.textContent = prompt;
+        prompts.append(item);
+      }
+      document.querySelector('#worksheet-guide').hidden = false;
+    }
+  </script>
+</body>
+</html>
