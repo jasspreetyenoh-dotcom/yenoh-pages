@@ -54,7 +54,15 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .bar {
   height: var(--bar); flex: none; display: flex; align-items: center; gap: 14px; padding: 0 14px;
   background: var(--paper); border-bottom: 2px solid var(--ink); position: relative; z-index: 5;
+  transition: margin-top .8s cubic-bezier(.2, .9, .2, 1), opacity .6s ease;
 }
+/* For the first seconds only the sample shows; then the bar slides in */
+#app.intro .bar { margin-top: calc(-1 * var(--bar)); opacity: 0; }
+.bar > * { transition: transform .6s cubic-bezier(.2, .9, .2, 1), opacity .5s; }
+#app.intro .bar > * { transform: translateY(-14px); opacity: 0; }
+.bar > :nth-child(2) { transition-delay: .08s; }
+.bar > :nth-child(3) { transition-delay: .16s; }
+.bar > :nth-child(4) { transition-delay: .24s; }
 .bar-brand img { height: 26px; display: block; }
 .bar-title { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
 .bar-title b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -73,6 +81,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .btn-bar.yellow { background: var(--yellow); }
 .btn-bar.done { background: var(--green); color: #fff; border-color: var(--green); }
 .btn-bar.wa { background: var(--wa); color: #fff; border-color: var(--ink); }
+.btn-bar.help { padding: 6px 10px; font-size: 16px; line-height: 1; }
 .btn-bar em { font-style: normal; background: var(--red); color: #fff; border-radius: 999px; font-size: 11px; padding: 0 6px; margin-left: 2px; }
 
 .hint {
@@ -80,13 +89,42 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   background: var(--yellow); border-bottom: 2px solid var(--ink); padding: 6px 12px; font-weight: 600; font-size: 14px;
 }
 
-/* Sample area */
-.stage { flex: 1; min-height: 0; display: flex; background: #ECEAE4; position: relative; }
-.frame-wrap { flex: 1; min-width: 0; display: flex; justify-content: center; overflow: auto; }
-#frame { border: 0; width: 100%; height: 100%; background: #fff; display: block; transition: width .25s; }
-.stage.tablet #frame, .stage.phone #frame { height: calc(100% - 32px); margin: 16px 0; border: 2px solid var(--ink); border-radius: 18px; box-shadow: 5px 5px 0 var(--ink); }
-.stage.tablet #frame { width: 820px; flex: none; }
-.stage.phone #frame { width: 390px; flex: none; }
+/* Sample area: a faint grid behind the device, like a designer's desk */
+.stage {
+  flex: 1; min-height: 0; display: flex; position: relative; background-color: #ECEAE4;
+  background-image:
+    linear-gradient(rgba(30, 30, 30, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 30, 30, .055) 1px, transparent 1px);
+  background-size: 28px 28px; background-position: center center;
+}
+.frame-wrap { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+
+/* One frame that changes shape: desktop fills the space, tablet and phone become devices.
+   Width, height, bezel and corners all glide together, so switching blends instead of jumping. */
+.device {
+  --ease: cubic-bezier(.65, 0, .25, 1);
+  position: relative; flex: none; width: 100%; height: 100%; padding: 0; border-radius: 0; background: var(--ink);
+  box-shadow: 0 0 0 0 rgba(30, 30, 30, 0);
+  transition: width .7s var(--ease), height .7s var(--ease), padding .7s var(--ease), border-radius .7s var(--ease), box-shadow .7s var(--ease);
+}
+.device::before { /* phone speaker notch */
+  content: ""; position: absolute; top: 9px; left: 50%; width: 84px; height: 20px; margin-left: -42px; border-radius: 0 0 14px 14px;
+  background: var(--ink); z-index: 2; opacity: 0; transform: translateY(-8px); transition: opacity .4s, transform .5s var(--ease);
+}
+#frame { border: 0; width: 100%; height: 100%; background: #fff; display: block; border-radius: 0; transition: border-radius .7s var(--ease), opacity .35s; }
+.device.switching #frame { opacity: .55; }
+
+.stage.tablet .device {
+  width: min(848px, calc(100% - 40px)); height: min(calc(100% - 44px), 1180px); padding: 14px; border-radius: 30px;
+  box-shadow: 10px 12px 0 rgba(30, 30, 30, .16), 0 20px 50px rgba(30, 30, 30, .18);
+}
+.stage.tablet #frame { border-radius: 16px; }
+.stage.phone .device {
+  width: 384px; height: min(calc(100% - 40px), 800px); padding: 12px; border-radius: 46px;
+  box-shadow: 10px 12px 0 rgba(30, 30, 30, .16), 0 20px 50px rgba(30, 30, 30, .2);
+}
+.stage.phone .device::before { opacity: 1; transform: none; }
+.stage.phone #frame { border-radius: 34px; }
 
 .drawer { width: 320px; flex: none; background: var(--paper); border-left: 2px solid var(--ink); overflow: auto; padding: 16px; }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
@@ -109,6 +147,39 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
   position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 40; background: var(--ink); color: var(--paper);
   padding: 10px 18px; border-radius: 12px; font-weight: 600; box-shadow: 3px 3px 0 var(--yellow);
 }
+
+/* Guided tour: a spotlight glides from button to button with a short tip */
+.tour { position: fixed; inset: 0; z-index: 50; }
+.tour-spot {
+  position: fixed; border-radius: 14px; pointer-events: none; outline: 3px solid var(--yellow); outline-offset: 3px;
+  box-shadow: 0 0 0 9999px rgba(30, 30, 30, .5);
+  transition: left .55s cubic-bezier(.65, 0, .25, 1), top .55s cubic-bezier(.65, 0, .25, 1), width .55s cubic-bezier(.65, 0, .25, 1), height .55s cubic-bezier(.65, 0, .25, 1);
+}
+.tour-spot::after {
+  content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 3px solid var(--yellow);
+  animation: tour-ring 1.6s ease-out infinite;
+}
+@keyframes tour-ring { from { transform: scale(1); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
+.tour-tip {
+  position: fixed; width: 290px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink);
+  padding: 14px 16px 12px; display: grid; gap: 10px;
+  transition: left .55s cubic-bezier(.65, 0, .25, 1), top .55s cubic-bezier(.65, 0, .25, 1);
+  animation: tip-in .4s cubic-bezier(.2, .9, .2, 1);
+}
+.tour-tip::before { /* little arrow pointing at the button */
+  content: ""; position: absolute; top: -9px; left: var(--ax, 40px); width: 14px; height: 14px; margin-left: -7px;
+  background: #fff; border-left: 2px solid var(--ink); border-top: 2px solid var(--ink); transform: rotate(45deg);
+  transition: left .55s cubic-bezier(.65, 0, .25, 1);
+}
+.tour-tip b { font-size: 16px; display: block; margin-bottom: 2px; }
+.tour-tip p { font-size: 14px; color: var(--ink-70); }
+.tour-text { animation: tip-text .45s ease; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+@keyframes tip-text { from { opacity: 0; transform: translateX(6px); } }
+.tour-foot { display: flex; align-items: center; gap: 10px; }
+.tour-dots { display: flex; gap: 5px; flex: 1; }
+.tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-10); transition: background .3s, width .3s; }
+.tour-dots i.on { background: var(--ink); width: 18px; border-radius: 4px; }
 
 /* Small screens: the client is probably on a phone, so the size switch is not useful */
 @media (max-width: 900px) {
