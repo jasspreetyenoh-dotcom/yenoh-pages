@@ -16,7 +16,9 @@ Who can open a sample (on/off, PIN, last day), plus visits, feedback and approva
    - **React, Vite, Astro and similar:** run their build and copy the **built** folder (`dist` or `out`), not the source code.
    - **Sites that need a server** (WordPress, PHP, a backend): they cannot go here. Host them elsewhere.
 3. Optional: add `sample.json` with a nicer name: `{ "title": "Sharma Dental" }`. Otherwise the page's `<title>` is used.
-4. Commit and push. Vercel publishes it in about a minute, and Desk adds it to the Samples page by itself.
+4. Commit it on a new branch and open a pull request. **The owner clicks Merge on GitHub.** Vercel publishes it in about a minute, and Desk adds it to the Samples page by itself.
+
+> Why a pull request: Vercel only deploys changes from people on the Yenoh Vercel team. A merge done on GitHub by the owner counts as theirs, so it always deploys. Pushing straight to `main` from another account is blocked.
 
 Keep each file under 50 MB (GitHub refuses files over 100 MB). Compress photos (WebP), and put videos on YouTube or Vimeo.
 
@@ -30,7 +32,7 @@ Then open http://localhost:4300/brampton-immigration. It asks a Desk running on 
 
 ## Put it online (one time)
 
-1. Push this folder to a new GitHub repo named **yenoh-pages**.
+1. Push this folder to a new GitHub repo named **yenoh-pages** (private, so client designs stay hidden).
 2. In Vercel: **Add New → Project**, then import `yenoh-pages`. Leave **Framework Preset** as **Other**. The build settings come from `vercel.json`.
 3. In the project's **Settings → Environment Variables**, add `PAGES_SECRET`. Use the same long random text as `PAGES_SECRET` in the Desk project, then redeploy both projects.
 4. In **Settings → Domains**, add `pages.yenoh.in`. Vercel shows a DNS record (a CNAME for `pages`). Add it in Hostinger's DNS for yenoh.in.
