@@ -40,7 +40,7 @@
   </div>
 
   <!-- The sample itself -->
-  <div id="app" hidden>
+  <div id="app" class="intro" hidden>
     <header class="bar">
       <a href="https://yenoh.in" target="_blank" rel="noopener" class="bar-brand" title="Made by Yenoh">
         <img src="/yenoh-logo.png" alt="Yenoh">
@@ -63,6 +63,7 @@
       </div>
 
       <div class="bar-actions">
+        <button type="button" class="btn-bar help" id="help-btn" title="How this page works" aria-label="How this page works">?</button>
         <button type="button" class="btn-bar" id="comment-btn" title="Leave feedback">
           <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
           <span>Feedback</span><em id="comment-count" hidden>0</em>
@@ -85,7 +86,9 @@
 
     <main class="stage" id="stage">
       <div class="frame-wrap" id="frame-wrap">
-        <iframe id="frame" title="Website sample"></iframe>
+        <div class="device" id="device">
+          <iframe id="frame" title="Website sample"></iframe>
+        </div>
       </div>
 
       <aside class="drawer" id="drawer" hidden>
@@ -124,6 +127,19 @@
         <button type="submit" class="btn">Yes, approve</button>
       </div>
     </form>
+  </div>
+
+  <!-- Guided tour, shown the first time someone opens a sample -->
+  <div class="tour" id="tour" hidden>
+    <div class="tour-spot" id="tour-spot"></div>
+    <div class="tour-tip" id="tour-tip" role="dialog" aria-live="polite">
+      <div class="tour-text" id="tour-text"></div>
+      <div class="tour-foot">
+        <span class="tour-dots" id="tour-dots"></span>
+        <button type="button" class="linkbtn" id="tour-skip">Skip</button>
+        <button type="button" class="btn btn-sm" id="tour-next">Next</button>
+      </div>
+    </div>
   </div>
 
   <div class="toast" id="toast" hidden></div>

@@ -126,11 +126,27 @@
     frame.src = FRAME_ROOT + "/";
   }
 
+  let switchTimer;
   function setDevice(d) {
+    if (state.device === d && $("stage").classList.contains(d)) return;
+    const first = !$("stage").classList.contains("desktop") && !$("stage").classList.contains("tablet") && !$("stage").classList.contains("phone");
     state.device = d;
+    if (first) {
+      $("stage").classList.add(d);
+      document.querySelectorAll("[data-device]").forEach((b) => b.classList.toggle("on", b.dataset.device === d));
+      return;
+    }
+    // Dim the page a little while the frame changes shape, so the reflow blends in.
+    $("device").classList.add("switching");
+    clearTimeout(switchTimer);
+    switchTimer = setTimeout(() => {
+      $("device").classList.remove("switching");
+      drawPins();
+    }, 720);
     $("stage").classList.remove("desktop", "tablet", "phone");
     $("stage").classList.add(d);
     document.querySelectorAll("[data-device]").forEach((b) => b.classList.toggle("on", b.dataset.device === d));
+    drawPins();
   }
   document.querySelectorAll("[data-device]").forEach((b) => b.addEventListener("click", () => setDevice(b.dataset.device)));
 
@@ -155,6 +171,7 @@
       return;
     }
     retried = false;
+    revealBar();
     state.page = w.location.pathname.slice(FRAME_ROOT.length) || "/";
     prepareFrame(doc, w);
     drawPins();
@@ -205,6 +222,100 @@
       true
     );
   }
+
+  /* ---------------- First seconds: only the sample, then the Yenoh bar ---------------- */
+  const remember = (k, v) => {
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch {}
+  };
+  let barTimer = null;
+  function revealBar() {
+    if (barTimer !== null) return; // only on the first page load
+    // First time on this sample: 5 seconds of just the design. Coming back: a short pause.
+    const firstTime = !remember("yp_seen_" + slug);
+    barTimer = setTimeout(() => {
+      $("app").classList.remove("intro");
+      remember("yp_seen_" + slug, "1");
+      if (remember("yp_toured")) return;
+      // Start the tour once the bar has finished sliding in, so the spotlight lands on the buttons.
+      let started = false;
+      const go = () => {
+        if (started) return;
+        started = true;
+        setTimeout(startTour, 350);
+      };
+      document.querySelector(".bar").addEventListener("transitionend", (e) => e.propertyName === "margin-top" && go(), { once: false });
+      setTimeout(go, 1600);
+    }, firstTime ? 5000 : 1500);
+  }
+
+  /* ---------------- Guided tour ---------------- */
+  const TOUR = [
+    { el: "bar-title", title: "This is your website sample", text: "Scroll and click around. Everything works like the real website." },
+    { el: "devices", title: "See it on any screen", text: "Switch between desktop, tablet and phone to check how it looks." },
+    { el: "comment-btn", title: "Want a change?", text: "Tap Feedback, then tap the exact spot on the page and write your note." },
+    { el: "approve-btn", title: "Happy with it?", text: "Tap Approve to tell Yenoh the design is ready to go." },
+    { el: "wa-btn", title: "Questions?", text: "Chat with the Yenoh team on WhatsApp anytime." },
+  ];
+  let tourSteps = [];
+  let tourAt = 0;
+  const visible = (el) => el && el.offsetParent !== null && el.getBoundingClientRect().width > 0;
+  function startTour() {
+    tourSteps = TOUR.filter((t) => visible(document.querySelector("#" + t.el + ", ." + t.el)));
+    if (!tourSteps.length || $("app").hidden) return;
+    tourAt = 0;
+    $("tour-dots").innerHTML = tourSteps.map(() => "<i></i>").join("");
+    $("tour").hidden = false;
+    showTourStep();
+  }
+  // Keeps the spotlight and tip on the current button, even while things move or resize.
+  let tourFrame = 0;
+  function positionTour() {
+    const t = tourSteps[tourAt];
+    const el = t && document.querySelector("#" + t.el + ", ." + t.el);
+    if (!el || $("tour").hidden) return;
+    const r = el.getBoundingClientRect();
+    const pad = 6;
+    const spot = $("tour-spot").style;
+    spot.left = r.left - pad + "px";
+    spot.top = r.top - pad + "px";
+    spot.width = r.width + pad * 2 + "px";
+    spot.height = r.height + pad * 2 + "px";
+    const tip = $("tour-tip");
+    const left = Math.min(Math.max(12, r.left + r.width / 2 - 145), innerWidth - 302);
+    tip.style.left = left + "px";
+    tip.style.top = r.bottom + 18 + "px";
+    tip.style.setProperty("--ax", Math.min(270, Math.max(20, r.left + r.width / 2 - left)) + "px");
+    tourFrame = requestAnimationFrame(positionTour);
+  }
+  function showTourStep() {
+    const t = tourSteps[tourAt];
+    cancelAnimationFrame(tourFrame);
+    positionTour();
+    const text = $("tour-text");
+    text.innerHTML = `<b>${esc(t.title)}</b><p>${esc(t.text)}</p>`;
+    text.style.animation = "none";
+    void text.offsetWidth;
+    text.style.animation = "";
+    [...$("tour-dots").children].forEach((d, i) => d.classList.toggle("on", i === tourAt));
+    const last = tourAt === tourSteps.length - 1;
+    $("tour-next").textContent = last ? "Got it" : "Next";
+    $("tour-skip").hidden = last;
+  }
+  function endTour() {
+    cancelAnimationFrame(tourFrame);
+    $("tour").hidden = true;
+    remember("yp_toured", "1");
+  }
+  $("tour-next").addEventListener("click", () => {
+    if (tourAt >= tourSteps.length - 1) return endTour();
+    tourAt++;
+    showTourStep();
+  });
+  $("tour-skip").addEventListener("click", endTour);
+  $("help-btn").addEventListener("click", startTour);
 
   /* ---------------- Feedback ---------------- */
   function setCommenting(on) {
@@ -298,7 +409,7 @@
     $("notes").innerHTML = list
       .map(
         (c) => `<li data-id="${c.id}">
-          <div class="meta"><span class="num">${c.n}</span><b>${esc(c.name)}</b><span>${esc(pageLabel(c.page))}${c.x == null ? " · general" : ""}</span></div>
+          <div class="meta"><span class="num">${c.n}</span><b>${esc(c.name)}</b><span>${esc(pageLabel(c.page))}${c.x == null ? " · general" : c.view ? " · " + ({ desktop: "desktop", tablet: "tablet", phone: "phone" }[c.view] || "") : ""}</span></div>
           <p>${esc(c.body)}</p></li>`
       )
       .join("");
@@ -312,10 +423,12 @@
     const c = numbered().find((x) => String(x.id) === li.dataset.id);
     if (!c) return;
     const same = (a, b) => a.replace(/\/index\.html$/, "/") === b.replace(/\/index\.html$/, "/");
+    const needDevice = c.view && c.view !== state.device && c.x != null;
+    if (needDevice) setDevice(c.view);
     if (!same(c.page, state.page)) {
       frame.src = FRAME_ROOT + c.page;
       frame.addEventListener("load", () => focusPin(c), { once: true });
-    } else focusPin(c);
+    } else setTimeout(() => focusPin(c), needDevice ? 760 : 0);
   });
 
   function focusPin(c) {
@@ -340,7 +453,8 @@
     const box = doc?.getElementById("yp-pins");
     if (!box) return;
     const here = (p) => p.replace(/\/index\.html$/, "/") === state.page.replace(/\/index\.html$/, "/");
-    const pins = numbered().filter((c) => c.x != null && here(c.page));
+    // A pin only makes sense on the screen size it was left on, because the layout changes.
+    const pins = numbered().filter((c) => c.x != null && here(c.page) && (!c.view || c.view === state.device));
     let html = pins.map((c) => `<div class="yp-pin" data-id="${c.id}" title="${esc(c.name)}: ${esc(c.body)}" style="left:${c.x}%;top:${c.y}px">${c.n}</div>`).join("");
     if (state.draft && state.draft.x != null) html += `<div class="yp-pin draft" style="left:${state.draft.x}%;top:${state.draft.y}px">+</div>`;
     box.innerHTML = html;
@@ -405,6 +519,7 @@
 
   addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
+    if (!$("tour").hidden) return endTour();
     if (!$("approve-modal").hidden) $("approve-modal").hidden = true;
     else if (!$("note-form").hidden) closeNote();
     else if (state.commenting) setCommenting(false);
