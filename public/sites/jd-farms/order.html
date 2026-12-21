@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Place an order | JD Farms, Amritsar</title>
+<meta name="description" content="Order desi eggs, honey, mustard oil, ghee and gulkand from JD Farms, Amritsar. We confirm price and delivery before you pay.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Gurmukhi:wght@500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="order">
+<main id="main" class="wrap orderpage">
+  <form id="form" novalidate>
+    <h1>Place an order</h1><p class="lead">Choose what you need. We call to confirm the price and delivery before you pay anything.</p>
+    <section><h2>Products</h2><div id="picks"></div><p class="bad" id="e-items" role="alert"></p></section>
+    <section><h2>Your details</h2>
+      <div class="fields">
+        <label for="name">Name<input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="e-name"><small class="bad" id="e-name"></small></label>
+        <label for="phone">Mobile number<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="e-phone"><small class="bad" id="e-phone"></small></label>
+        <fieldset class="opts full"><legend>How would you like it?</legend><label><input type="radio" name="how" id="h1" value="Delivery" checked><span>Delivery</span></label><label><input type="radio" name="how" id="h2" value="Pickup"><span>Pickup from farm</span></label></fieldset>
+        <div class="full" id="oftenbox"></div>
+        <label class="full" for="address" id="addr">Delivery address with PIN code<textarea id="address" name="address" rows="3" maxlength="300" autocomplete="street-address" aria-describedby="e-address"></textarea><small class="bad" id="e-address"></small></label>
+        <label class="full" for="note">Note (optional)<input id="note" name="note" maxlength="200"></label>
+        <label class="trap" aria-hidden="true">Website<input name="website" id="website" tabindex="-1" autocomplete="off"></label>
+      </div></section>
+  </form>
+  <aside class="sum"><h2>Your order</h2><div id="sum"></div>
+    <button class="btn big" type="submit" form="form" id="send">Place order</button>
+    <p class="bad" id="fail" role="alert"></p>
+    <button class="link" type="button" id="viawa">Order on WhatsApp instead</button></aside>
+</main>
+<section class="wrap thanks" id="thanks" hidden tabindex="-1"><h1>Thank you. We have your order.</h1><p class="lead">Order <b id="ref"></b>. We will call <b id="tel"></b> to confirm the price and delivery.</p><div id="recap"></div><a class="btn big" href="index.html">Back to home</a></section>
+<footer></footer>
+<script src="js/data.js"></script><script src="js/site.js"></script><script src="js/order.js"></script>
+</body>
+</html>
