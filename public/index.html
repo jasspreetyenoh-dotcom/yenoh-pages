@@ -2,20 +2,1529 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
-  <title>Yenoh Pages</title>
+  <meta name="theme-color" content="#FAF9F6">
+  <title>Yenoh Pages · Your website, built by Yenoh. Seen by you first.</title>
+  <meta name="description" content="Yenoh designs and builds your website, then hands you a private link to open it on any screen, pin notes right on the page and approve it before it goes live.">
   <link rel="icon" href="/favicon.png">
-  <link rel="stylesheet" href="/viewer.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF9F6;
+      --paper-2: #F2EFE7;
+      --ink: #1E1E1E;
+      --ink-70: rgba(30, 30, 30, .7);
+      --ink-50: rgba(30, 30, 30, .5);
+      --ink-10: rgba(30, 30, 30, .1);
+      --yellow: #F6C000;
+      --yellow-soft: #FFF5D1;
+      --green: #1F6B3B;
+      --wa: #1FAF5A;
+      --pink: #FF8FB1;
+      --blue: #7CC4FF;
+      --orange: #E86A33;
+      --bg: var(--paper);
+      --fg: var(--ink);
+      --muted: var(--ink-70);
+      --sticker: 255px 15px 225px 15px/15px 225px 15px 255px;
+      --display: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+      --hand: "Caveat", "Segoe Print", cursive;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+      --spring: cubic-bezier(.34, 1.4, .64, 1);
+      --pad: clamp(18px, 5vw, 88px);
+      --nav-h: 76px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg); color: var(--fg);
+      font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      overflow-x: clip; -webkit-font-smoothing: antialiased;
+      transition: background-color 1.1s var(--ease), color 1.1s var(--ease);
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; }
+    svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+    svg.f { fill: currentColor; stroke: none; }
+    ::selection { background: var(--yellow); color: var(--ink); }
+    .wrap { width: 100%; max-width: 1640px; margin-inline: auto; padding-inline: var(--pad); }
+    .full { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; position: relative; }
+
+    /* ---------- buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--yellow); border: 2px solid var(--ink); border-radius: var(--sticker);
+      padding: 15px 28px; font-weight: 700; font-size: 16px; cursor: pointer; text-decoration: none; color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink); transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+      white-space: nowrap; -webkit-tap-highlight-color: transparent;
+    }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); transition-duration: .1s; }
+    .btn.ghost { background: #fff; }
+    .btn.wa { background: var(--wa); color: #fff; }
+    .btn-sm { padding: 9px 18px; font-size: 14px; box-shadow: 3px 3px 0 var(--ink); }
+
+    /* ---------- progress ---------- */
+    .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: var(--yellow); z-index: 100; }
+
+    /* ---------- nav ---------- */
+    .nav {
+      position: fixed; top: 12px; left: 50%; z-index: 50;
+      width: calc(100% - 2 * clamp(10px, 3vw, 48px)); max-width: 1560px;
+      transform: translateX(-50%); display: flex; align-items: center; gap: 16px;
+      padding: 9px 10px 9px 18px; background: rgba(250, 249, 246, .78);
+      -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+      border: 2px solid var(--ink); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink);
+      transition: transform .7s var(--ease); color: var(--ink);
+    }
+    .nav.hide { transform: translate(-50%, calc(-100% - 20px)); }
+    .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .nav-logo img { height: 24px; width: auto; }
+    .nav-logo b { font-family: var(--display); font-size: 17px; padding: 1px 9px; background: var(--ink); color: var(--paper); border-radius: 8px; transform: rotate(-3deg); }
+    .nav-links { display: flex; gap: 2px; margin-left: auto; }
+    .nav-links a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 8px 13px; border-radius: 10px; transition: background .3s; }
+    .nav-links a:hover { background: var(--yellow-soft); }
+    @media (max-width: 900px) { .nav-links { display: none; } .nav .btn { margin-left: auto; } }
+    @media (max-width: 380px) { .nav-logo b { display: none; } }
+
+    /* ---------- reveal ---------- */
+    .rv { opacity: 0; transform: translateY(22px); filter: blur(4px); transition: opacity 1.8s var(--ease), transform 1.8s var(--ease), filter 1.8s var(--ease); }
+    .rv.in { opacity: 1; transform: none; filter: none; }
+    .rv.d1 { transition-delay: .15s; } .rv.d2 { transition-delay: .3s; } .rv.d3 { transition-delay: .45s; } .rv.d4 { transition-delay: .6s; }
+
+    /* ---------- type ---------- */
+    .kicker { font-family: var(--hand); font-size: clamp(22px, 2.4vw, 30px); color: var(--muted); display: inline-flex; align-items: center; gap: 12px; transform: rotate(-2deg); }
+    .kicker::before { content: ""; width: 30px; height: 2px; background: currentColor; border-radius: 2px; }
+    h2.big { font-family: var(--display); font-weight: 800; letter-spacing: -.035em; line-height: .98; font-size: clamp(36px, 6vw, 96px); margin: 10px 0 20px; }
+    .lead { font-size: clamp(16px, 1.5vw, 21px); color: var(--muted); max-width: 640px; }
+
+    /* ---------- HERO: a precise design canvas ---------- */
+    .mono { font-family: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace; }
+    .hero { padding-top: calc(var(--nav-h) + 36px); padding-bottom: 48px; overflow: hidden; --bp: #2F6FEB; --pk: #FF4F8B; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(30px, 5vw, 90px); align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; padding: 7px 14px 7px 10px; background: #fff; border: 2px solid var(--ink); border-radius: 99px; box-shadow: 3px 3px 0 var(--ink); color: var(--ink); }
+    .eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: var(--wa); animation: ping 2s infinite; }
+    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(31, 175, 90, .55); } 70%, 100% { box-shadow: 0 0 0 10px rgba(31, 175, 90, 0); } }
+    h1.mega { font-family: var(--display); font-weight: 800; letter-spacing: -.04em; line-height: .94; font-size: clamp(40px, 5.6vw, 112px); margin: 26px 0 26px; }
+    .mega .ln { display: block; overflow: hidden; padding-bottom: .07em; white-space: nowrap; }
+    .mega.settled .ln { overflow: visible; }
+    .mega .ln > span { display: inline-block; transform: translateY(110%); animation: rise 1.7s var(--ease) forwards; }
+    .mega .ln:nth-child(2) > span { animation-delay: .18s; } .mega .ln:nth-child(3) > span { animation-delay: .36s; } .mega .ln:nth-child(4) > span { animation-delay: .54s; }
+    @keyframes rise { to { transform: none; } }
+    .selw { position: relative; display: inline-block; }
+    .selw::before { content: ""; position: absolute; inset: .06em -.1em 0; border: 2px solid var(--bp); background: rgba(47, 111, 235, .06); opacity: 0; transform: scale(1.05); transition: opacity .6s var(--ease), transform .8s var(--ease); pointer-events: none; }
+    .hd { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid var(--bp); transform: translate(-50%, -50%) scale(0); transition: transform .6s var(--spring); }
+    .selw .hd.tl { left: -.1em; top: .06em; } .selw .hd.tr { left: calc(100% + .1em); top: .06em; }
+    .selw .hd.bl { left: -.1em; top: 100%; } .selw .hd.br { left: calc(100% + .1em); top: 100%; }
+    .mega.settled .selw::before { opacity: 1; transform: none; }
+    .mega.settled .selw .hd { transform: translate(-50%, -50%) scale(1); }
+    .mega.settled .selw .hd.tr { transition-delay: .06s; } .mega.settled .selw .hd.bl { transition-delay: .12s; } .mega.settled .selw .hd.br { transition-delay: .18s; }
+    .rotator { position: relative; z-index: 0; display: inline-grid; vertical-align: bottom; justify-items: start; transition: width 1.2s var(--ease); white-space: nowrap; }
+    .rotator::after { content: ""; position: absolute; left: -.06em; right: -.08em; bottom: .08em; height: .36em; z-index: -1; background: var(--yellow); border-radius: .08em; transform: scaleX(0) rotate(-1.5deg); transform-origin: 0 50%; animation: swipe 1.4s 1.8s var(--ease) forwards; }
+    @keyframes swipe { to { transform: scaleX(1) rotate(-1.5deg); } }
+    .rotator > span { grid-area: 1 / 1; opacity: 0; transform: translateY(55%); filter: blur(8px); transition: opacity 1.2s var(--ease), transform 1.2s var(--ease), filter 1.2s var(--ease); }
+    .rotator > span.on { opacity: 1; transform: none; filter: none; }
+    .rotator > span.out { opacity: 0; transform: translateY(-55%); filter: blur(8px); }
+    .hero-sub { font-size: clamp(17px, 1.45vw, 21px); color: var(--muted); max-width: 560px; }
+    .hero-sub b { color: var(--fg); }
+    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+    .hero-trust { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 34px; font-size: 14px; font-weight: 600; color: var(--muted); }
+    .hero-trust span { display: inline-flex; align-items: center; gap: 8px; }
+    .hero-trust svg { width: 18px; height: 18px; color: var(--green); }
+
+    /* the canvas: rulers, frame name, status */
+    .stage-hero { position: relative; }
+    .frame-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 12px 0 12px; font: 600 12px/1 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--ink-70); opacity: 0; animation: fadeIn 1s .6s var(--ease) forwards; }
+    .frame-name { display: inline-flex; align-items: center; gap: 7px; min-width: 0; }
+    .frame-name svg { width: 14px; height: 14px; }
+    .status { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1.5px solid var(--ink); border-radius: 99px; background: #fff; color: var(--ink); transition: background-color .6s var(--ease); white-space: nowrap; }
+    .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--bp); transition: background-color .6s var(--ease); }
+    .status.review i { background: var(--yellow); }
+    .status.ok { background: #DDF6E5; } .status.ok i { background: var(--wa); }
+    .status.flip span { animation: flipIn .5s var(--ease); }
+    @keyframes flipIn { from { opacity: 0; transform: translateY(6px); } }
+    .frame-box { position: relative; }
+
+    .browser { position: relative; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 12px 12px 0 var(--ink); overflow: hidden; aspect-ratio: 1.22; width: 100%; color: var(--ink); animation: dropIn 1.4s .3s var(--ease) both; }
+    @keyframes dropIn { from { opacity: 0; transform: translateY(40px) scale(.97); } }
+    .chrome { height: 40px; display: flex; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 2px solid var(--ink); background: var(--paper-2); }
+    .chrome i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ink); flex: none; }
+    .chrome i:nth-child(1) { background: #FF6B6B; } .chrome i:nth-child(2) { background: var(--yellow); } .chrome i:nth-child(3) { background: #5BD08A; }
+    .url { flex: 1; min-width: 0; margin-left: 10px; height: 25px; border-radius: 8px; background: #fff; border: 1.5px solid var(--ink); font-size: 12px; display: flex; align-items: center; gap: 6px; padding: 0 10px; font-weight: 600; overflow: hidden; white-space: nowrap; }
+    .url svg { width: 12px; height: 12px; }
+    .url .typed::after { content: "|"; animation: blink 1s steps(1) infinite; margin-left: 1px; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .ybar { height: 0; overflow: hidden; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: var(--paper); border-bottom: 0 solid var(--ink); transition: height 1.4s var(--ease), border-width 1.4s var(--ease); }
+    .browser.bar .ybar { height: 42px; border-bottom-width: 2px; }
+    .ybar img { height: 15px; width: auto; }
+    .tag { font-size: 9px; font-weight: 800; background: var(--yellow); border: 1.5px solid var(--ink); padding: 1px 6px; border-radius: 6px; text-transform: uppercase; letter-spacing: .05em; }
+    .ybar .devs { display: flex; margin: 0 auto; border: 1.5px solid var(--ink); border-radius: 8px; overflow: hidden; }
+    .ybar .devs span { width: 22px; height: 18px; display: grid; place-items: center; }
+    .ybar .devs span.on { background: var(--ink); color: #fff; }
+    .ybar .devs svg { width: 11px; height: 11px; }
+    .pill { font-size: 10px; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 7px; padding: 2px 8px; background: #fff; transition: transform .3s var(--ease), background .4s; display: inline-flex; gap: 4px; align-items: center; white-space: nowrap; }
+    .pill svg { width: 10px; height: 10px; }
+    .pill.y { background: var(--yellow); }
+    .pill.press { transform: scale(.88); }
+
+    /* the page being designed: wireframe → selected → snapped → filled */
+    .site { position: relative; padding: 5% 4.5% 4.5%; height: calc(100% - 40px); }
+    .site-nav, .txt, .site-cards { position: relative; }
+    .sk { display: block; border-radius: 6px; border: 1.5px dashed var(--bp); background-color: rgba(47, 111, 235, .05); transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.5s var(--ease), background-color 1.2s var(--ease) var(--d, 0s), border-color 1.2s var(--ease) var(--d, 0s); }
+    .browser.build .sk { transform: none; }
+    .browser.fill .sk { border-style: solid; }
+    .browser.fill .k-ink { background-color: var(--ink); border-color: var(--ink); }
+    .browser.fill .k-soft { background-color: var(--paper-2); border-color: var(--paper-2); }
+    .browser.fill .k-y { background-color: var(--yellow); border-color: var(--ink); }
+    .browser.fill .k-card { background-color: #fff; border-color: var(--ink); }
+    .site-nav { display: flex; gap: 8px; align-items: center; margin-bottom: 6%; }
+    .site-nav .sk { width: 9%; height: 9px; }
+    .site-nav .sk:first-of-type { width: 18%; height: 15px; }
+    .site-nav .sk.btnsk { margin-left: auto; width: 16%; height: 19px; }
+    .site-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5%; margin-bottom: 5%; }
+    .site-hero .txt { display: grid; gap: 8px; align-content: center; }
+    .site-hero .h { height: 17px; }
+    .site-hero .h.w2 { width: 70%; }
+    .site-hero .p { height: 8px; }
+    .site-hero .p.w2 { width: 80%; }
+    .site-hero .c { width: 40%; height: 21px; border-radius: 99px; margin-top: 6px; }
+    .img-wrap { position: relative; aspect-ratio: 1.1; transform: translate(16%, 12%); transition: transform 1.8s var(--ease); }
+    .browser.placed .img-wrap { transform: none; }
+    .img { position: absolute; inset: 0; border-radius: 12px; border: 1.5px dashed var(--bp); overflow: hidden; opacity: 0; transform: scale(.6); transition: opacity .6s var(--ease), transform .9s var(--ease), border-color .6s;
+      background: linear-gradient(to top right, transparent calc(50% - .8px), rgba(47, 111, 235, .45) 50%, transparent calc(50% + .8px)),
+                  linear-gradient(to bottom right, transparent calc(50% - .8px), rgba(47, 111, 235, .45) 50%, transparent calc(50% + .8px)), rgba(47, 111, 235, .05); }
+    .browser.build .img { opacity: 1; transform: none; }
+    .browser.fill .img { border-style: solid; border-color: var(--ink); }
+    .img .paint { position: absolute; inset: 0; background: linear-gradient(135deg, var(--pink), var(--yellow)); opacity: 0; transition: opacity .9s var(--ease) .15s; }
+    .browser.fill .img .paint { opacity: 1; }
+    .img .paint::before { content: ""; position: absolute; width: 50%; aspect-ratio: 1; border-radius: 50%; background: #fff; opacity: .55; right: -10%; top: -10%; }
+    .img .paint::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 0; height: 45%; background: var(--ink); clip-path: polygon(0 100%, 30% 20%, 50% 60%, 70% 0, 100% 100%); opacity: .85; }
+    .sel { position: absolute; inset: -5px; border: 1.5px solid var(--bp); opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 3; }
+    .browser.selecting .sel { opacity: 1; }
+    .sel .hd { width: 8px; height: 8px; transform: translate(-50%, -50%) scale(1); }
+    .sel .hd.tl { left: 0; top: 0; } .sel .hd.tr { left: 100%; top: 0; } .sel .hd.bl { left: 0; top: 100%; } .sel .hd.br { left: 100%; top: 100%; }
+    .sel-tag { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 9px); font: 600 10px/1 ui-monospace, "Cascadia Code", Consolas, monospace; font-style: normal; background: var(--bp); color: #fff; padding: 4px 6px; border-radius: 4px; white-space: nowrap; }
+    .site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; }
+    .site-cards .sk { height: 0; padding-bottom: 58%; }
+    .site-cards .sk:nth-of-type(2) { --d: .1s; transition-delay: .12s, var(--d), var(--d); } .site-cards .sk:nth-of-type(3) { --d: .2s; transition-delay: .24s, var(--d), var(--d); }
+    .fake-cursor { position: absolute; width: 26px; height: 26px; left: 78%; top: 92%; z-index: 6; transition: left 1.8s var(--ease), top 1.8s var(--ease); pointer-events: none; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .25)); }
+    .fake-cursor.click { animation: clicky .35s var(--ease); }
+    @keyframes clicky { 50% { transform: scale(.75); } }
+    .hpin, .mpin, .ppin { width: 28px; height: 28px; border-radius: 50% 50% 50% 4px; background: var(--yellow); border: 2px solid var(--ink); display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--ink); }
+    .hpin { position: absolute; z-index: 4; transform: scale(0) rotate(-45deg); transition: transform .7s var(--spring); }
+    .hpin.on { transform: none; }
+    .note { position: absolute; z-index: 5; background: #fff; border: 2px solid var(--ink); border-radius: 10px; box-shadow: 3px 3px 0 var(--ink); padding: 5px 10px; font-family: var(--hand); font-size: clamp(14px, 1.4vw, 19px); line-height: 1.1; white-space: nowrap; color: var(--ink); }
+    .hnote { transform: translateY(10px) scale(.85); opacity: 0; transition: transform .7s var(--ease), opacity .6s; transform-origin: 0 0; }
+    .hnote.on { transform: none; opacity: 1; }
+    .stamp { position: absolute; left: 50%; top: 52%; z-index: 8; pointer-events: none; font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3.4vw, 48px); letter-spacing: .02em; color: var(--green); border: .12em solid var(--green); border-radius: .3em; padding: .1em .5em; background: rgba(255, 255, 255, .9); transform: translate(-50%, -50%) rotate(-12deg) scale(2.6); opacity: 0; }
+    .stamp.on { animation: stamp .6s var(--ease) forwards; }
+    @keyframes stamp { 60% { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(.92); } 100% { opacity: 1; transform: translate(-50%, -50%) rotate(-12deg) scale(1); } }
+
+    @media (max-width: 560px) {
+      .frame-head { font-size: 11px; }
+      .site-hero .txt { gap: 6px; }
+    }
+
+    /* ---------- the preview room (enter portal + time machine) ---------- */
+    .gate { padding-block: calc(var(--nav-h) + 30px) 40px; overflow: hidden; overflow: clip; }
+    .gate-scene { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(30px, 6vw, 110px); align-items: center; }
+    .gate-copy { transition: opacity 1s ease-in-out; }
+    .gate.opening .gate-copy { opacity: 0; }
+    .gate .lead { max-width: 440px; }
+    .gate-cta { margin-top: clamp(24px, 4vh, 44px); }
+    .btn-enter { padding: 20px 44px; font-size: 18px; background: var(--ink); color: var(--paper); box-shadow: none; transition: background-color .5s var(--ease); }
+    .btn-enter:hover, .btn-enter:active { transform: none; box-shadow: none; background: #000; }
+    .btn-enter svg { transition: transform .6s var(--ease); }
+    .btn-enter:hover svg { transform: translateX(6px); }
+    .btn-enter:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; }
+    /* the door is a web page, left slightly open */
+    .door { position: relative; justify-self: center; height: clamp(320px, 66vh, 640px); aspect-ratio: .6; perspective: 1500px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .door::before { content: ""; position: absolute; left: -100vw; right: -100vw; bottom: 0; height: 3px; background: var(--ink); }
+    .door-hole { position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 16px 16px 0 0; overflow: hidden; background: #1E1E1E; }
+    .door-sky { position: absolute; inset: 0; background-color: #1E1E1E;
+      background-image: radial-gradient(circle, #FAF9F6 1.2px, transparent 1.8px), radial-gradient(circle, #F6C000 1.4px, transparent 2px), radial-gradient(circle, rgba(250, 249, 246, .6) .9px, transparent 1.5px);
+      background-size: 74px 92px, 118px 134px, 46px 58px; background-position: 12px 18px, 60px 40px, 30px 8px; }
+    .door-leaf { position: absolute; inset: 0; display: grid; grid-template: 34px 1.5fr 1fr / 1fr 1fr; gap: 14px; padding: 0 16px 18px; background: var(--paper); border: 3px solid var(--ink); border-radius: 16px 16px 0 0; transform-origin: 0 50%; transform: rotateY(-26deg); transition: transform 1.8s cubic-bezier(.45, .05, .3, 1); }
+    .door-leaf .dots { grid-column: 1 / -1; display: flex; gap: 7px; align-items: center; margin: 0 -16px; padding: 0 14px; border-bottom: 3px solid var(--ink); }
+    .door-leaf .dots i { width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--ink); }
+    .door-leaf .pane { border: 3px solid var(--ink); border-radius: 8px; }
+    .door-leaf .pane.top { grid-column: 1 / -1; display: grid; place-items: center; background: #fff; }
+    .door-leaf .pane.top img { width: 52%; height: auto; transition: opacity .35s .45s; }
+    .gate.opening .pane.top img { opacity: 0; }
+    .door-leaf .knob { position: absolute; right: 9px; top: 57%; width: 20px; height: 20px; border-radius: 50%; background: var(--yellow); border: 3px solid var(--ink); }
+    @media (hover: hover) { .door:hover .door-leaf, .gate:has(.btn-enter:hover) .door-leaf { transform: rotateY(-42deg); } }
+    .gate.opening .door .door-leaf { transform: rotateY(-112deg); }
+
+    .warp { position: fixed; inset: 0; z-index: 300; background: #1E1E1E; opacity: 0; visibility: hidden; display: grid; place-items: center; cursor: pointer; }
+    .warp.on { opacity: 1; visibility: visible; transition: opacity .6s ease-in-out; }
+    .warp-label, .warp-skip { opacity: 0; transition: opacity .8s ease-in-out; }
+    .warp.words .warp-label { opacity: 1; }
+    .warp.words .warp-skip { opacity: .55; }
+    .warp-skip { position: absolute; left: 0; right: 0; bottom: max(28px, env(safe-area-inset-bottom)); text-align: center; color: var(--paper); font-weight: 600; font-size: 14px; }
+    .warp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .warp-label { position: relative; text-align: center; color: var(--paper); }
+    .warp-label small { display: block; font: 600 11px/1 ui-monospace, "Cascadia Code", Consolas, monospace; letter-spacing: .25em; text-transform: uppercase; opacity: .6; margin-bottom: 8px; }
+    .warp-label b { display: block; font-family: var(--display); font-size: clamp(44px, 7vw, 92px); letter-spacing: -.03em; line-height: 1; color: var(--yellow); transition: opacity .28s ease-in-out; }
+    .warp-label b.swap { opacity: 0; }
+    .flash { position: fixed; inset: 0; z-index: 310; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, #fff 0%, #FFF5D1 35%, rgba(246, 192, 0, .95) 75%, #F6C000); }
+    .flash.on { animation: flash 3s ease-in-out forwards; }
+    @keyframes flash { 0% { opacity: 0; } 42% { opacity: 1; } 100% { opacity: 0; } }
+    .play.arrive .wrap { animation: arrive 2.6s var(--ease); }
+    @keyframes arrive { from { transform: scale(1.06); filter: blur(10px); opacity: 0; } }
+    .nudge { animation: nudge 1.6s var(--ease) 3; }
+    @keyframes nudge { 50% { background: var(--yellow) !important; color: var(--ink) !important; } }
+
+    /* ---------- statement ---------- */
+    .statement { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 4.4vw, 76px); line-height: 1.1; letter-spacing: -.025em; max-width: 1400px; margin-top: 18px; }
+    .statement .w { color: rgba(30, 30, 30, .13); transition: color .6s var(--ease), background-color .6s var(--ease); border-radius: .14em; }
+    .statement .w.lit { color: var(--ink); }
+    .statement .w.hl { padding: 0 .1em; }
+    .statement .w.hl.lit { background: var(--yellow); }
+    .offer { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 26px); margin-top: clamp(40px, 8vh, 90px); }
+    @media (max-width: 1100px) { .offer { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .offer { grid-template-columns: 1fr; } }
+    .card { background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 22px; padding: clamp(20px, 2vw, 30px); box-shadow: 6px 6px 0 var(--ink); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+    .card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+    .ico { width: 54px; height: 54px; border-radius: 16px; border: 2px solid var(--ink); display: grid; place-items: center; margin-bottom: 18px; color: var(--ink); position: relative; z-index: 1; }
+    .ico svg { width: 26px; height: 26px; }
+    .card h3 { font-family: var(--display); font-size: clamp(21px, 1.7vw, 26px); letter-spacing: -.01em; margin-bottom: 6px; line-height: 1.15; }
+    .card p { color: var(--ink-70); font-size: 15.5px; }
+    .bg-y { background: var(--yellow); } .bg-b { background: var(--blue); } .bg-p { background: var(--pink); } .bg-g { background: #9BE3B4; }
+
+    /* ---------- STORY (sticky) ---------- */
+    .story { height: 620vh; position: relative; }
+    .story-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; overflow: hidden; }
+    .story-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(30px, 5vw, 100px); align-items: center; width: 100%; }
+    .steps-nav { display: flex; gap: 8px; margin: 16px 0 26px; max-width: 520px; }
+    .steps-nav i { height: 5px; flex: 1; border-radius: 6px; background: var(--ink-10); overflow: hidden; position: relative; }
+    .steps-nav i b { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+    .step-texts { display: grid; }
+    .step-text { grid-area: 1 / 1; opacity: 0; transform: translateY(26px); filter: blur(6px); transition: opacity .8s var(--ease), transform .9s var(--ease), filter .8s var(--ease); pointer-events: none; }
+    .step-text.on { opacity: 1; transform: none; filter: none; pointer-events: auto; }
+    .step-num { font-family: var(--display); font-weight: 800; font-size: 14px; display: inline-flex; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 99px; background: var(--yellow); color: var(--ink); }
+    .step-text h3 { font-family: var(--display); font-weight: 800; font-size: clamp(30px, 4.6vw, 76px); line-height: 1; letter-spacing: -.035em; margin: 18px 0 14px; }
+    .step-text p { font-size: clamp(15px, 1.4vw, 20px); color: var(--muted); max-width: 500px; }
+    .scenes { position: relative; width: 100%; aspect-ratio: 1.25; max-height: 80svh; container-type: size; }
+    .scene { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(.96) translateY(24px); filter: blur(8px); transition: opacity .8s var(--ease), transform 1s var(--ease), filter .8s var(--ease); }
+    .scene.on { opacity: 1; transform: none; filter: none; }
+    .blob { position: absolute; inset: 5% 3%; border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%; background: radial-gradient(circle at 40% 40%, #fff, rgba(255, 255, 255, .35)); animation: morph 14s ease-in-out infinite; }
+    @keyframes morph { 50% { border-radius: 60% 40% 45% 55% / 40% 60% 40% 60%; transform: rotate(5deg); } }
+
+    /* scene 1: brief → design */
+    .brief { position: absolute; left: 6cqw; top: 12cqh; width: min(44cqw, 360px); background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); padding: clamp(10px, 3cqmin, 20px); transform: rotate(-4deg); font-size: clamp(10px, 2.6cqmin, 15px); }
+    .brief h5 { font-family: var(--display); font-size: 1.3em; margin-bottom: .6em; display: flex; align-items: center; gap: 8px; }
+    .brief h5 svg { width: 1.2em; height: 1.2em; }
+    .brief li { list-style: none; display: flex; gap: 8px; align-items: center; padding: .35em 0; border-top: 1.5px dashed var(--ink-10); opacity: 0; transform: translateX(-10px); }
+    .brief li svg { width: 1.1em; height: 1.1em; color: var(--green); }
+    .scene.on .brief li { animation: slideIn 0.9s var(--ease) forwards; }
+    .scene.on .brief li:nth-child(2) { animation-delay: 0.6s; } .scene.on .brief li:nth-child(3) { animation-delay: 1.2s; } .scene.on .brief li:nth-child(4) { animation-delay: 1.8s; }
+    @keyframes slideIn { to { opacity: 1; transform: none; } }
+    .canvas { position: absolute; right: 5cqw; bottom: 10cqh; width: min(52cqw, 440px); background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 8px 8px 0 var(--ink); padding: clamp(8px, 2.2cqmin, 16px); transform: rotate(3deg) translateY(20px); opacity: 0; }
+    .scene.on .canvas { animation: canvasIn 1.5s 2.1s var(--ease) forwards; }
+    @keyframes canvasIn { to { opacity: 1; transform: rotate(3deg); } }
+    .canvas .swatches { display: flex; gap: 6px; margin-bottom: 10px; }
+    .canvas .swatches i { width: clamp(12px, 3.4cqmin, 22px); aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--ink); }
+    .canvas .cimg { height: 0; padding-bottom: 42%; border-radius: 10px; background: linear-gradient(135deg, var(--blue), var(--yellow)); border: 1.5px solid var(--ink); margin-bottom: 8px; }
+    .canvas .cl { height: clamp(5px, 1.4cqmin, 9px); background: var(--paper-2); border-radius: 4px; margin-bottom: 6px; transform-origin: 0 50%; transform: scaleX(0); }
+    .scene.on .canvas .cl { animation: grow 1.2s 3.15s var(--ease) forwards; }
+    .scene.on .canvas .cl:nth-child(4) { animation-delay: 3.45s; } .scene.on .canvas .cl:nth-child(5) { animation-delay: 3.75s; }
+    .canvas .cl.ink { background: var(--ink); width: 60%; height: clamp(8px, 2cqmin, 13px); }
+    .canvas .cl.s { width: 75%; }
+    @keyframes grow { to { transform: none; } }
+    .pen { position: absolute; width: clamp(28px, 7cqmin, 46px); height: auto; right: 12cqw; bottom: 34cqh; color: var(--ink); opacity: 0; }
+    .scene.on .pen { animation: draw 3.6s 2.7s var(--ease) forwards; }
+    @keyframes draw { 0% { opacity: 0; transform: translate(-40px, -20px) rotate(-10deg); } 20% { opacity: 1; } 60% { transform: translate(10px, 10px) rotate(6deg); } 100% { opacity: 1; transform: translate(0, 0); } }
+    .spark { position: absolute; width: clamp(16px, 4cqmin, 28px); height: auto; color: var(--yellow); opacity: 0; filter: drop-shadow(1.5px 1.5px 0 var(--ink)); }
+    .scene.on .spark { animation: sparkle 2.4s 4.2s var(--ease) forwards; }
+    .scene.on .spark.s2 { animation-delay: 4.65s; }
+    @keyframes sparkle { 0% { opacity: 0; transform: scale(0) rotate(0); } 40% { opacity: 1; transform: scale(1.2) rotate(30deg); } 100% { opacity: 1; transform: scale(1) rotate(45deg); } }
+
+    /* scene 2: whatsapp */
+    .phone { position: relative; height: min(90cqh, 118cqw); aspect-ratio: .52; background: var(--ink); border-radius: 6.5cqh; padding: 1.8cqh; box-shadow: 10px 10px 0 var(--yellow); font-size: clamp(9px, 2.3cqh, 13px); }
+    .phone .scr { height: 100%; border-radius: 5cqh; overflow: hidden; background: #EFE7DE; display: flex; flex-direction: column; color: var(--ink); }
+    .wa-head { background: #075E54; color: #fff; padding: 4cqh .9em .7em; display: flex; gap: .6em; align-items: center; font-weight: 700; }
+    .wa-head .av { width: 2.3em; height: 2.3em; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; overflow: hidden; flex: none; }
+    .wa-head .av img { width: 90%; }
+    .wa-head small { display: block; font-weight: 400; opacity: .8; font-size: .8em; }
+    .chat { flex: 1; padding: .9em .8em; display: flex; flex-direction: column; gap: .6em; justify-content: flex-end; }
+    .bub { max-width: 88%; padding: .55em .8em; border-radius: .8em; line-height: 1.35; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, .12); opacity: 0; transform: translateY(12px) scale(.94); transform-origin: 0 100%; }
+    .bub.me { background: #D9FDD3; align-self: flex-end; transform-origin: 100% 100%; }
+    .scene.on .bub { animation: bub 1.05s var(--ease) forwards; }
+    .scene.on .bub:nth-child(2) { animation-delay: 1.35s; } .scene.on .bub:nth-child(3) { animation-delay: 2.7s; } .scene.on .bub:nth-child(4) { animation-delay: 4.05s; }
+    @keyframes bub { to { opacity: 1; transform: none; } }
+    .linkcard { margin-top: .4em; border-radius: .6em; overflow: hidden; background: #f4f4f4; border: 1px solid #ddd; }
+    .linkcard .lc-img { height: 4.4em; background: var(--yellow); display: grid; place-items: center; }
+    .linkcard .lc-img img { height: 1.8em; width: auto; }
+    .linkcard .lc-t { padding: .4em .6em; font-size: .9em; }
+    .linkcard .lc-t b { display: block; }
+    .linkcard u { color: #0B66C3; text-decoration: none; word-break: break-all; }
+    .badge { position: absolute; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 14px; padding: 9px 14px; box-shadow: 4px 4px 0 var(--ink); font-weight: 700; font-size: clamp(11px, 2.4cqmin, 14px); display: flex; align-items: center; gap: 8px; opacity: 0; white-space: nowrap; }
+    .badge svg { width: 1.3em; height: 1.3em; }
+    .badge.b1 { right: 3cqw; top: 14cqh; transform: rotate(5deg) translateY(10px); }
+    .badge.b2 { left: 3cqw; bottom: 16cqh; transform: rotate(-4deg) translateY(10px); background: var(--yellow); }
+    .scene.on .badge.b1 { animation: badgeA 1.2s 1.95s var(--ease) forwards; }
+    .scene.on .badge.b2 { animation: badgeB 1.2s 3.3s var(--ease) forwards; }
+    @keyframes badgeA { to { opacity: 1; transform: rotate(5deg); } }
+    @keyframes badgeB { to { opacity: 1; transform: rotate(-4deg); } }
+
+    /* scene 3: devices */
+    .morph { position: relative; background: #fff; color: var(--ink); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); overflow: hidden; width: min(84cqw, 125cqh); aspect-ratio: 1.6; border-radius: 14px; transition: width 1.1s var(--ease), aspect-ratio 1.1s var(--ease), border-radius 1.1s var(--ease); }
+    .morph.tab { width: min(52cqw, 60cqh); aspect-ratio: .78; border-radius: 22px; }
+    .morph.pho { width: min(40cqw, 38cqh); aspect-ratio: .5; border-radius: 28px; }
+    .morph .mtop { height: 24px; border-bottom: 2px solid var(--ink); display: flex; align-items: center; gap: 5px; padding: 0 10px; background: var(--paper-2); }
+    .morph .mtop i { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--ink); background: #fff; }
+    .morph .mbody { padding: 10px; display: grid; gap: 8px; }
+    .morph .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .morph.pho .row, .morph.tab .row.r2 { grid-template-columns: 1fr; }
+    .bl { border-radius: 8px; background: var(--paper-2); min-height: 14px; }
+    .bl.ink { background: var(--ink); }
+    .bl.hero { min-height: 8cqh; background: linear-gradient(135deg, var(--pink), var(--yellow)); border: 1.5px solid var(--ink); }
+    .bl.card2 { min-height: 6cqh; border: 1.5px solid var(--ink); background: #fff; }
+    .dev-switch { position: absolute; top: 1cqh; left: 50%; transform: translateX(-50%); display: flex; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 3px 3px 0 var(--ink); overflow: hidden; z-index: 3; }
+    .dev-switch span { padding: 6px 12px; font-size: 12px; font-weight: 700; display: flex; gap: 5px; align-items: center; transition: background .5s var(--ease), color .5s; }
+    .dev-switch span.on { background: var(--ink); color: var(--paper); }
+    .dev-switch svg { width: 14px; height: 14px; }
+    .mpin { position: absolute; z-index: 4; transform: scale(0); }
+    .scene.on .mpin { animation: pinIn 1.05s var(--spring) forwards; }
+    .scene.on .mpin.p1 { animation-delay: 0.75s; } .scene.on .mpin.p2 { animation-delay: 1.95s; }
+    @keyframes pinIn { to { transform: scale(1); } }
+    .mnote { opacity: 0; transform: translateY(8px); }
+    .scene.on .mnote { animation: bub 1.05s 1.35s var(--ease) forwards; }
+    .scene.on .mnote.n2 { animation-delay: 2.55s; }
+
+    /* scene 4: approve → live */
+    .approve-card { position: relative; width: min(400px, 84cqw); background: #fff; color: var(--ink); border: 2px solid var(--ink); border-radius: 22px; box-shadow: 8px 8px 0 var(--ink); padding: clamp(18px, 4cqmin, 28px); text-align: center; }
+    .approve-card h4 { font-family: var(--display); font-size: clamp(19px, 4.4cqmin, 26px); margin-bottom: 4px; }
+    .approve-card p { color: var(--ink-70); font-size: clamp(12px, 2.6cqmin, 15px); margin-bottom: 14px; }
+    .approve-card .field { border: 2px solid var(--ink); border-radius: 10px; padding: 9px 12px; text-align: left; font-size: 14px; background: var(--paper); margin-bottom: 14px; min-height: 42px; }
+    .approve-card .field span { display: inline-block; overflow: hidden; white-space: nowrap; width: 0; vertical-align: bottom; }
+    .scene.on .approve-card .field span { animation: typeW 1.5s 0.6s steps(12) forwards; }
+    @keyframes typeW { to { width: 7.5em; } }
+    .fakebtn { display: inline-flex; gap: 8px; align-items: center; background: var(--yellow); border: 2px solid var(--ink); border-radius: var(--sticker); padding: 10px 22px; font-weight: 700; box-shadow: 3px 3px 0 var(--ink); }
+    .fakebtn svg { width: 16px; height: 16px; }
+    .scene.on .fakebtn { animation: press 0.52s 2.7s; }
+    @keyframes press { 50% { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); } }
+    .approve-card .stamp { top: 46%; }
+    .scene.on .approve-card .stamp { animation: stamp 0.9s 3.15s var(--ease) forwards; }
+    .golive { position: absolute; bottom: 4cqh; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; display: flex; gap: 10px; align-items: center; background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: 99px; font-weight: 700; font-size: clamp(12px, 2.6cqmin, 15px); white-space: nowrap; }
+    .scene.on .golive { animation: up 1.2s 4.2s var(--ease) forwards; }
+    @keyframes up { to { opacity: 1; transform: translateX(-50%); } }
+    .golive i { width: 9px; height: 9px; border-radius: 50%; background: #5BD08A; animation: ping 2s infinite; }
+    .confetti-piece { position: absolute; width: 9px; height: 13px; top: 42%; left: 50%; opacity: 0; border: 1.5px solid var(--ink); border-radius: 2px; }
+    .scene.on .confetti-piece { animation: confetti 2.7s 3.3s var(--ease) forwards; }
+    @keyframes confetti { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(var(--r)); } }
+
+    /* ---------- PLAYGROUND ---------- */
+    /* the preview is its own room: hidden from the main page until someone enters */
+    .play { --bg: #1E1E1E; --fg: #FAF9F6; --muted: rgba(250, 249, 246, .72); position: fixed; inset: 0; z-index: 110; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); color: var(--fg); padding-block: 0 60px; opacity: 0; visibility: hidden; transition: opacity .9s ease-in-out, visibility 0s .9s; }
+    .play.open { opacity: 1; visibility: visible; transition: none; }
+    html.in-room { overflow: hidden; }
+    html.walking { overflow-anchor: none; }
+    .room-top { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 14px 0; margin-bottom: clamp(16px, 4vh, 44px); }
+    .room-back svg { transform: rotate(180deg); }
+    .play-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: clamp(26px, 4vh, 44px); }
+    .play-tasks { display: grid; gap: 10px; font-weight: 600; list-style: none; }
+    .play-tasks li { display: flex; align-items: center; gap: 10px; color: var(--muted); transition: color .5s; }
+    .play-tasks li b { width: 26px; height: 26px; border-radius: 8px; border: 2px solid currentColor; display: grid; place-items: center; font-size: 13px; transition: all .6s var(--spring); }
+    .play-tasks li.done { color: var(--fg); }
+    .play-tasks li.done b { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: rotate(-8deg) scale(1.08); }
+    .play-tasks li.done span { text-decoration: line-through; text-decoration-color: var(--yellow); text-decoration-thickness: 2px; }
+
+    .pv { position: relative; background: var(--paper); color: var(--ink); border: 2px solid var(--paper); border-radius: 22px; overflow: hidden; box-shadow: 10px 10px 0 var(--yellow); }
+    .pv-bar { min-height: 58px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-bottom: 2px solid var(--ink); background: var(--paper); }
+    .pv-bar img { height: 22px; width: auto; flex: none; }
+    .pv-bar .tag { font-size: 11px; padding: 2px 8px; border-width: 2px; }
+    .pv-bar .ttl { font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .pv-devs { flex: none; display: flex; margin: 0 auto; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; }
+    .pv-devs button { background: #fff; border: 0; padding: 7px 12px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; transition: background .4s, color .4s; }
+    .pv-devs button + button { border-left: 2px solid var(--ink); }
+    .pv-devs button.on { background: var(--ink); color: var(--paper); }
+    .pv-act { flex: none; display: flex; gap: 8px; }
+    .pv-act button { border: 2px solid var(--ink); border-radius: 10px; background: #fff; padding: 7px 12px; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; gap: 6px; align-items: center; transition: transform .4s var(--ease), background .4s, color .4s; }
+    .pv-act button:hover { transform: translateY(-2px); }
+    .pv-act button.y { background: var(--yellow); }
+    .pv-act button.active { background: var(--ink); color: var(--paper); }
+    .pv-act em { font-style: normal; background: var(--ink); color: var(--paper); border-radius: 99px; font-size: 11px; padding: 0 6px; }
+    .pv-act button.active em { background: var(--yellow); color: var(--ink); }
+    .pv-hint { background: var(--yellow); border-bottom: 2px solid var(--ink); font-weight: 600; font-size: 14px; padding: 8px 14px; display: none; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; text-align: center; }
+    .pv-hint svg { width: 16px; height: 16px; }
+    .pv.commenting .pv-hint { display: flex; }
+    .pv-stage { background: var(--paper-2); padding: clamp(12px, 2.4vw, 34px); min-height: min(76svh, 820px); display: grid; justify-items: center; align-items: start; }
+    .pv-device { width: 100%; max-width: 100%; background: #fff; border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; position: relative; transition: max-width 1s var(--ease), border-radius 1s var(--ease), box-shadow 1s var(--ease); container-type: inline-size; }
+    .pv-device.tablet { max-width: 640px; border-radius: 22px; box-shadow: 0 0 0 10px var(--ink); }
+    .pv-device.phone { max-width: 350px; border-radius: 30px; box-shadow: 0 0 0 10px var(--ink); }
+    .pv.commenting .pv-device { cursor: crosshair; }
+    .pv.commenting .cafe { pointer-events: none; }
+
+    .cafe { --c1: #2B2A27; --c2: var(--orange); color: var(--c1); }
+    .cafe-nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; gap: 12px; }
+    .cafe-logo { font-family: var(--display); font-weight: 800; font-size: 22px; }
+    .cafe-logo span { color: var(--c2); }
+    .cafe-links { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
+    .cafe-order { background: var(--c2); color: #fff; padding: 8px 16px; border-radius: 99px; font-weight: 700; font-size: 13px; }
+    .cafe-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; padding: 24px 28px 40px; align-items: center; }
+    .cafe-hero h3 { font-family: var(--display); font-size: clamp(40px, 6cqw, 72px); line-height: .95; letter-spacing: -.035em; font-weight: 800; }
+    .cafe-hero h3 em { font-style: normal; color: var(--c2); }
+    .cafe-hero p { color: #6b6760; margin: 14px 0 20px; font-size: 15px; max-width: 420px; }
+    .cafe-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cafe-btns span { padding: 10px 18px; border-radius: 99px; font-weight: 700; font-size: 14px; border: 2px solid var(--c1); }
+    .cafe-btns span:first-child { background: var(--c1); color: #fff; }
+    .cafe-art { width: 100%; max-width: 380px; justify-self: center; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #FFD9B8, var(--orange) 70%); position: relative; display: grid; place-items: center; }
+    .cup { width: 52%; aspect-ratio: 1.1; background: #fff; border: 3px solid var(--c1); border-radius: 0 0 46% 46% / 0 0 60% 60%; position: relative; }
+    .cup::after { content: ""; position: absolute; right: -24%; top: 16%; width: 28%; height: 44%; border: 3px solid var(--c1); border-left: 0; border-radius: 0 50% 50% 0; }
+    .cup::before { content: ""; position: absolute; inset: 8% 8% auto; height: 22%; background: #8B5A2B; border-radius: 50%; }
+    .steam { position: absolute; top: 9%; width: 6px; height: 34px; border-radius: 6px; background: rgba(255, 255, 255, .85); animation: steam 2.8s ease-in-out infinite; }
+    .steam:nth-child(1) { left: 44%; } .steam:nth-child(2) { left: 50%; animation-delay: .6s; } .steam:nth-child(3) { left: 56%; animation-delay: 1.2s; }
+    @keyframes steam { 0% { transform: translateY(10px) scaleY(.6); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(-20px) scaleY(1.1) skewX(10deg); opacity: 0; } }
+    .cafe-menu { padding: 10px 28px 34px; }
+    .cafe-menu h4 { font-family: var(--display); font-size: 26px; margin-bottom: 14px; }
+    .cafe-items { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .cafe-item { border: 2px solid var(--c1); border-radius: 16px; padding: 16px; }
+    .cafe-item .em { width: 46px; height: 46px; border-radius: 14px; background: #FFE9DC; color: var(--c2); display: grid; place-items: center; }
+    .cafe-item .em svg { width: 26px; height: 26px; }
+    .cafe-item b { display: block; margin-top: 10px; }
+    .cafe-item small { color: #6b6760; }
+    .cafe-item .pr { float: right; font-weight: 800; color: var(--c2); }
+    .cafe-foot { background: var(--c1); color: #fff; padding: 18px 28px; font-size: 13px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    @container (max-width: 660px) {
+      .cafe-links { display: none; }
+      .cafe-hero { grid-template-columns: 1fr; }
+      .cafe-art { width: 70%; order: -1; }
+      .cafe-items { grid-template-columns: 1fr 1fr; }
+    }
+    @container (max-width: 400px) {
+      .cafe-hero h3 { font-size: 36px; }
+      .cafe-items { grid-template-columns: 1fr; }
+      .cafe-nav { padding: 14px 18px; } .cafe-hero, .cafe-menu { padding-inline: 18px; } .cafe-foot { padding-inline: 18px; }
+    }
+    .ppin { position: absolute; z-index: 5; width: 30px; height: 30px; margin-top: -30px; animation: pinDrop .7s var(--spring); box-shadow: 2px 2px 0 var(--ink); }
+    @keyframes pinDrop { from { transform: translateY(-24px) scale(0); } }
+    .pform { position: absolute; z-index: 6; width: min(240px, calc(100% - 16px)); background: #fff; border: 2px solid var(--ink); border-radius: 12px; box-shadow: 4px 4px 0 var(--ink); padding: 10px; display: grid; gap: 8px; animation: pop .5s var(--ease); }
+    .pform textarea { border: 2px solid var(--ink); border-radius: 8px; padding: 8px 10px; font: 16px/1.3 Inter, sans-serif; resize: none; background: var(--paper); color: var(--ink); }
+    .pform textarea:focus { outline: 3px solid var(--yellow); }
+    .pform .r { display: flex; justify-content: flex-end; gap: 8px; }
+    .pform button { font-weight: 700; font-size: 13px; cursor: pointer; border: 2px solid var(--ink); border-radius: 8px; padding: 6px 12px; background: #fff; }
+    .pform button.y { background: var(--yellow); }
+    .pv-notes { position: absolute; right: 14px; top: 74px; width: 270px; max-height: calc(100% - 92px); overflow: auto; background: #fff; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 14px; z-index: 7; transform: translateX(calc(100% + 30px)); transition: transform .8s var(--ease); }
+    .pv-notes.open { transform: none; }
+    .pv-notes h5 { font-family: var(--display); font-size: 18px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .pv-notes h5 button { border: 0; background: none; cursor: pointer; padding: 2px; display: grid; }
+    .pv-notes ol { list-style: none; display: grid; gap: 8px; }
+    .pv-notes li { display: flex; gap: 8px; font-size: 14px; align-items: start; animation: pop .5s var(--ease); }
+    .pv-notes li b { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--yellow); border: 2px solid var(--ink); display: grid; place-items: center; font-size: 11px; }
+    .pv-notes .empty { font-size: 13px; color: var(--ink-70); }
+    .pv-approved { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; padding: 20px; background: rgba(250, 249, 246, .72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity .6s var(--ease); }
+    .pv-approved.on { opacity: 1; pointer-events: auto; }
+    .pv-approved .box { text-align: center; max-width: 460px; }
+    .stampbig { display: inline-block; font-family: var(--display); font-weight: 800; font-size: clamp(40px, 7vw, 84px); color: var(--green); border: .09em solid var(--green); border-radius: .22em; padding: .05em .4em; background: #fff; transform: rotate(-10deg) scale(2.6); opacity: 0; }
+    .pv-approved.on .stampbig { animation: stampB .6s .1s var(--ease) forwards; }
+    @keyframes stampB { 60% { opacity: 1; transform: rotate(-10deg) scale(.92); } 100% { opacity: 1; transform: rotate(-10deg) scale(1); } }
+    .pv-approved p { margin: 26px 0 16px; font-weight: 600; font-size: 17px; }
+    #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 120; }
+
+    /* ---------- WHAT WE BUILD ---------- */
+    .builds { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.6vw, 26px); margin-top: clamp(36px, 6vh, 70px); }
+    @media (max-width: 1000px) { .builds { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .builds { grid-template-columns: 1fr; } }
+    .build { position: relative; overflow: hidden; min-height: 240px; display: flex; flex-direction: column; justify-content: flex-end; }
+    .build .thumb { position: absolute; top: 18px; right: 18px; width: 42%; aspect-ratio: 1.25; border: 2px solid var(--ink); border-radius: 12px; padding: 8px; display: grid; gap: 5px; align-content: start; transform: rotate(6deg); transition: transform .8s var(--ease); }
+    .build:hover .thumb { transform: rotate(0) translateY(-4px) scale(1.04); }
+    .build .thumb i { display: block; height: 6px; border-radius: 3px; background: var(--ink-10); }
+    .build .thumb i:first-child { width: 50%; background: var(--ink); }
+    .build .thumb b { display: block; height: 34%; min-height: 18px; border-radius: 6px; border: 1.5px solid var(--ink); }
+    .build .ico { margin-top: 80px; }
+
+    /* ---------- PRIVATE ---------- */
+    .locks { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 26px); margin-top: clamp(36px, 6vh, 70px); }
+    @media (max-width: 1100px) { .locks { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .locks { grid-template-columns: 1fr; } }
+    .lock { display: flex; flex-direction: column; gap: 8px; }
+    .lock .viz { height: 130px; border-radius: 14px; background: var(--paper-2); border: 2px solid var(--ink); display: grid; place-items: center; margin-bottom: 10px; position: relative; overflow: hidden; }
+    .toggle { width: 88px; height: 46px; border-radius: 99px; border: 2px solid var(--ink); background: #ddd; position: relative; transition: background .6s var(--ease); cursor: pointer; }
+    .toggle::after { content: ""; position: absolute; top: 4px; left: 4px; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--ink); transition: transform .7s var(--spring); }
+    .toggle.on { background: var(--wa); }
+    .toggle.on::after { transform: translateX(42px); }
+    .toggle-label { position: absolute; bottom: 10px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .pinpad { display: flex; gap: 10px; }
+    .pinpad i { width: 36px; height: 46px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 20px; transition: transform .5s var(--spring), background .5s; }
+    .pinpad i.f { background: var(--yellow); transform: translateY(-4px); }
+    .pinpad.ok i { background: #CFF5DC; }
+    .count { display: flex; gap: 8px; }
+    .count div { text-align: center; }
+    .count b { display: block; width: 52px; height: 56px; border: 2px solid var(--ink); border-radius: 10px; background: var(--ink); color: var(--yellow); font: 800 26px/52px var(--display); }
+    .count small { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    .search-bar { position: absolute; top: 12px; left: 12px; right: 12px; height: 26px; border-radius: 99px; background: #fff; border: 2px solid var(--ink); font-size: 11px; display: flex; align-items: center; gap: 6px; padding: 0 10px; color: var(--ink-50); }
+    .search-bar svg { width: 13px; height: 13px; }
+    .noeye { position: relative; margin-top: 22px; color: var(--ink); display: grid; }
+    .noeye svg { width: 52px; height: 52px; }
+    .noeye::after { content: ""; position: absolute; left: -10px; right: -10px; top: 50%; height: 5px; margin-top: -2px; background: #E5484D; border: 2px solid var(--ink); border-radius: 6px; transform: rotate(-30deg) scaleX(0); animation: strike 3.4s var(--ease) infinite; }
+    @keyframes strike { 20%, 80% { transform: rotate(-30deg) scaleX(1); } 100% { transform: rotate(-30deg) scaleX(0); } }
+
+    /* ---------- FAQ ---------- */
+    .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(30px, 6vw, 110px); align-items: start; }
+    details { border: 2px solid var(--ink); border-radius: 16px; background: #fff; color: var(--ink); margin-bottom: 14px; box-shadow: 4px 4px 0 var(--ink); transition: background-color .5s var(--ease); overflow: hidden; }
+    details[open] { background: var(--yellow-soft); }
+    summary { list-style: none; cursor: pointer; padding: 18px 20px; font-weight: 700; font-size: clamp(16px, 1.3vw, 19px); display: flex; justify-content: space-between; gap: 16px; align-items: center; -webkit-tap-highlight-color: transparent; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: linear-gradient(var(--ink), var(--ink)) center / 12px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 12px no-repeat, #fff; transition: transform .6s var(--spring); }
+    details[open] summary::after { transform: rotate(135deg); background: linear-gradient(var(--ink), var(--ink)) center / 12px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 12px no-repeat, var(--yellow); }
+    details p { padding: 0 20px 20px; color: var(--ink-70); animation: ansIn .6s var(--ease); }
+    @keyframes ansIn { from { opacity: 0; transform: translateY(-8px); } }
+
+    /* ---------- FINAL ---------- */
+    .final { padding-top: calc(var(--nav-h) + 40px); }
+    .final-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(36px, 6vw, 110px); align-items: center; padding-bottom: clamp(50px, 8vh, 90px); }
+    .final h2 { font-family: var(--display); font-weight: 800; letter-spacing: -.045em; line-height: .95; font-size: clamp(46px, 6.6vw, 124px); }
+    .final h2 .o { display: inline-grid; place-items: center; width: .8em; height: .8em; vertical-align: -.06em; border-radius: 50%; background: var(--yellow); border: .05em solid var(--ink); animation: spin 10s linear infinite; color: var(--ink); }
+    .final h2 .o svg { width: 48%; height: 48%; stroke-width: 2.6; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .final p { font-size: clamp(17px, 1.6vw, 22px); color: var(--muted); max-width: 480px; margin: 26px 0 0; }
+    .ask { display: grid; gap: 22px; }
+    .ask label, .ask legend { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; padding: 0; }
+    .ask label small { font-weight: 500; font-size: 14px; color: var(--muted); }
+    .ask fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .ask input[type=text], .ask textarea { width: 100%; font: 500 16px/1.4 Inter, system-ui, sans-serif; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 12px; padding: 14px 16px; transition: background-color .4s var(--ease); }
+    .ask textarea { display: block; resize: vertical; min-height: 104px; }
+    .ask input[type=text]:focus, .ask textarea:focus { outline: 3px solid var(--yellow); outline-offset: 0; }
+    .ask .bad { border-color: #C62F33; }
+    .ask .err { display: block; color: #B3262A; font-weight: 600; font-size: 14px; margin-top: 6px; }
+    .ask .err:empty { display: none; }
+    .ask .opts { display: flex; flex-wrap: wrap; gap: 10px; }
+    .ask .opts label { position: relative; margin: 0; cursor: pointer; }
+    .ask .opts input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .ask .opts span { display: block; padding: 11px 16px; border: 2px solid var(--ink); border-radius: 12px; background: #fff; font-weight: 600; font-size: 15px; transition: background-color .4s var(--ease); }
+    .ask .opts input:checked + span { background: var(--yellow); }
+    .ask .opts input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .ask .btn { justify-self: start; }
+    .final .ask p { font-size: 15px; margin: 0; max-width: none; }
+    .final .ask p a { color: var(--fg); font-weight: 700; }
+    footer { padding: 26px 0 calc(30px + env(safe-area-inset-bottom)); }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 14px 24px; flex-wrap: wrap; font-size: 14px; color: var(--muted); border-top: 2px solid var(--fg); padding-top: 24px; }
+    .foot img { height: 24px; width: auto; }
+    .foot a { font-weight: 600; color: var(--fg); text-decoration: none; }
+
+    /* ================= TABLET / PHONE ================= */
+    @media (max-width: 980px) {
+      :root { --nav-h: 68px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 64px; }
+      .gate-scene { grid-template-columns: 1fr; gap: 30px; text-align: center; justify-items: center; }
+      .gate .lead { margin-inline: auto; }
+      .door { order: 2; height: clamp(230px, 40svh, 520px); }
+      .gate-copy { display: contents; }
+      .gate-head { order: 1; } .gate-cta { order: 3; margin-top: 0; }
+      .gate-head, .gate-cta { transition: opacity 1s ease-in-out; }
+      .gate.opening .gate-head, .gate.opening .gate-cta { opacity: 0; }
+      .door-leaf { gap: 9px; padding: 0 11px 12px; grid-template-rows: 26px 1.5fr 1fr; }
+      .door-leaf .dots { margin: 0 -11px; padding: 0 10px; } .door-leaf .dots i { width: 8px; height: 8px; }
+      h1.mega { font-size: clamp(44px, 12.4vw, 100px); margin: 20px 0; }
+      .browser { transform: none; box-shadow: 7px 7px 0 var(--ink); border-radius: 14px; animation-name: dropInM; }
+      @keyframes dropInM { from { opacity: 0; transform: translateY(50px) scale(.96); } }
+      .stage-hero { margin: 0 6px 30px; }
+      .ybar .tag { display: none; }
+      .ybar { gap: 5px; padding: 0 8px; }
+      .faq-grid { grid-template-columns: 1fr; gap: 10px; }
+      .final-grid { grid-template-columns: 1fr; gap: 40px; }
+      .final h2 { font-size: clamp(46px, 13vw, 100px); }
+
+      .story { height: 560vh; }
+      .story-pin { align-items: stretch; padding: calc(var(--nav-h) + 14px) 0 16px; }
+      .story-pin > .wrap { display: flex; }
+      .story-grid { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 12px; }
+      .steps-nav { margin: 10px 0 16px; }
+      .step-text h3 { margin: 12px 0 8px; }
+      .scenes { aspect-ratio: auto; height: 100%; min-height: 0; max-height: none; }
+    }
+    @media (max-width: 760px) {
+      .pv { border-radius: 16px; box-shadow: 6px 6px 0 var(--yellow); }
+      .pv-bar { gap: 6px; padding: 8px 10px; }
+      .pv-bar .ttl, .pv-bar .tag, .pv-devs button span, .pv-act button span { display: none; }
+      .pv-bar img { height: 15px; }
+      .pv-devs button, .pv-act button { padding: 7px 9px; }
+      .pv-act { gap: 5px; }
+      .pv-notes { left: 10px; right: 10px; width: auto; top: 68px; }
+      .pv-device.tablet, .pv-device.phone { box-shadow: 0 0 0 6px var(--ink); }
+    }
+    @media (max-width: 560px) {
+      .btn { padding: 14px 22px; }
+      .hero-cta .btn { flex: 1 1 100%; }
+      .hero-trust { gap: 10px 18px; }
+      .step-text p { font-size: 15px; }
+      .dev-switch span { padding: 5px 8px; font-size: 11px; }
+      .build { min-height: 210px; }
+      .ask .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <div class="screen">
-    <div class="panel">
-      <img src="/yenoh-logo.png" alt="Yenoh" class="screen-logo">
-      <h1>Website samples by Yenoh</h1>
-      <p class="muted">Got a sample link from us? Open that link directly to see your design.</p>
-      <a class="btn" href="https://yenoh.in">Visit yenoh.in</a>
-    </div>
+  <!-- icon set -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-2z"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-desk" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-tab" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></symbol>
+      <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.5l2.6 7.9L22.5 12l-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></symbol>
+      <symbol id="i-brief" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v3h6V3M9 11h6M9 15h4"/></symbol>
+      <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.8-.5-1.1.2-2.2 1.4-2.2H17a4 4 0 0 0 4-4c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-3 3.5-7 9-8 1 0 2 0 3 .5.5 1 .5 2 .5 3-1 5.5-5 8-8 9z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M12 3v3"/></symbol>
+      <symbol id="i-bread" viewBox="0 0 24 24"><path d="M3 15c0-5 4-9 9-9s9 4 9 9c0 1.5-1 2.5-2.5 2.5h-13C4 17.5 3 16.5 3 15z"/><path d="M9 9l1 4M15 9l-1 4M12 8v5"/></symbol>
+      <symbol id="i-cake" viewBox="0 0 24 24"><path d="M3 20h18M4 20v-7h16v7M4 16c2 1 4 1 6 0s4-1 6 0 3 .7 4 0"/><path d="M12 13V9M12 6.5v.01"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10M3 6l2-3h14l2 3v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="progress" id="progress"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="warp" id="warp" aria-hidden="true">
+    <canvas id="warp-c"></canvas>
+    <div class="warp-label"><small>Travelling to</small><b id="warp-date">Design</b></div>
+    <div class="warp-skip">Tap to skip</div>
   </div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a class="nav-logo" href="#top" aria-label="Yenoh Pages home"><img src="/yenoh-logo.png" alt="Yenoh" width="59" height="24"><b>Pages</b></a>
+    <div class="nav-links">
+      <a href="#offer">What you get</a>
+      <a href="#how">How it works</a>
+      <a href="#enter">Try it</a>
+      <a href="#build">What we build</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn btn-sm" href="https://wa.me/917986704293?text=Hi%20Yenoh%2C%20I%20want%20a%20website" target="_blank" rel="noopener" data-cursor="Let's talk">Start my website</a>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero full" id="top" data-bg="#FAF9F6">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> Websites by Yenoh</span>
+        <h1 class="mega" id="mega">
+          <span class="ln"><span>Your website,</span></span>
+          <span class="ln"><span><span class="selw">pixel-perfect<i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i></span></span></span>
+          <span class="ln"><span>and seen first</span></span>
+          <span class="ln"><span>by <span class="rotator" id="rotator"><span class="on">you.</span><span>your team.</span><span>your family.</span></span></span></span>
+        </h1>
+        <p class="hero-sub rv d2">We design and build your website down to the last pixel, then send you a <b>private link</b> to see it before anyone else. Open it on your phone, tap where you want changes, and approve it when it feels right.</p>
+        <div class="hero-cta rv d3">
+          <a class="btn" href="https://wa.me/917986704293?text=Hi%20Yenoh%2C%20I%20want%20a%20website" target="_blank" rel="noopener" data-cursor="Let's talk">
+            Start my website <svg class="i"><use href="#i-arrow"/></svg>
+          </a>
+          <a class="btn ghost" href="#enter" data-cursor="Enter">Try the preview</a>
+        </div>
+        <div class="hero-trust rv d4">
+          <span><svg class="i"><use href="#i-check"/></svg>Designed for your business</span>
+          <span><svg class="i"><use href="#i-check"/></svg>Built for every screen</span>
+          <span><svg class="i"><use href="#i-check"/></svg>You approve before launch</span>
+        </div>
+      </div>
+
+      <div class="stage-hero" id="stage-hero">
+        <div class="frame-head" aria-hidden="true">
+          <span class="frame-name"><svg class="i"><use href="#i-desk"/></svg>your-business.com</span>
+          <span class="status" id="hstatus"><i></i><span id="hstatus-t">Designing</span></span>
+        </div>
+        <div class="frame-box">
+          <div class="browser" id="browser" aria-hidden="true">
+            <div class="chrome"><i></i><i></i><i></i>
+              <div class="url"><svg class="i"><use href="#i-lock"/></svg><span class="typed" id="url-typed"></span></div>
+            </div>
+            <div class="ybar">
+              <img src="/yenoh-logo.png" alt=""><span class="tag">Sample</span>
+              <div class="devs"><span class="on"><svg class="i"><use href="#i-desk"/></svg></span><span><svg class="i"><use href="#i-tab"/></svg></span><span><svg class="i"><use href="#i-phone"/></svg></span></div>
+              <span class="pill" id="hp-fb"><svg class="i"><use href="#i-msg"/></svg>Feedback</span><span class="pill y" id="hp-ok"><svg class="i"><use href="#i-check"/></svg>Approve</span>
+            </div>
+            <div class="site">
+              
+              <div class="site-nav"><i class="sk k-ink"></i><i class="sk k-soft" style="--d:.05s"></i><i class="sk k-soft" style="--d:.1s"></i><i class="sk k-soft" style="--d:.15s"></i><i class="sk k-y btnsk" style="--d:.2s"></i></div>
+              <div class="site-hero">
+                <div class="txt"><i class="sk h k-ink" style="--d:.1s"></i><i class="sk h w2 k-ink" style="--d:.15s"></i><i class="sk p k-soft" style="--d:.2s"></i><i class="sk p w2 k-soft" style="--d:.25s"></i><i class="sk c k-y" style="--d:.3s"></i></div>
+                <div class="img-wrap" id="imgw">
+                  <div class="img"><i class="paint"></i></div>
+                  <div class="sel"><i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i><em class="sel-tag" id="sel-tag">320 × 290</em></div>
+                </div>
+              </div>
+              <div class="site-cards"><i class="sk k-card"></i><i class="sk k-card"></i><i class="sk k-card"></i></div>
+              <div class="hpin" id="hpin1" style="left:50%;top:36%">1</div>
+              <div class="note hnote" id="hnote1" style="right:calc(50% + 6px);top:29%;transform-origin:100% 0">bigger photo?</div>
+              <div class="hpin" id="hpin2" style="left:14%;top:70%">2</div>
+              <div class="note hnote" id="hnote2" style="left:calc(14% + 34px);top:63%">love these!</div>
+            </div>
+            <svg class="fake-cursor" id="fcur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#1E1E1E" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <div class="stamp" id="hstamp">APPROVED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MARQUEE -->
+  <section class="full" id="offer" data-bg="#FAF9F6" style="padding-block: clamp(80px, 12vh, 140px)">
+    <div class="wrap">
+      <span class="kicker rv">what you get</span>
+      <p class="statement" id="statement">You tell us about your business. We design and build a website that feels like you. Before anyone else sees it, you get a private link to the real thing, clickable on your own phone, so you can shape it with us until it's exactly right.</p>
+      <div class="offer">
+        <div class="card rv d1"><div class="ico bg-y"><svg class="i"><use href="#i-palette"/></svg></div><h3>Designed for you</h3><p>No templates pulled off a shelf. Your brand, your words and your customers shape every page.</p></div>
+        <div class="card rv d2"><div class="ico bg-b"><svg class="i"><use href="#i-phone"/></svg></div><h3>Works on every screen</h3><p>Built to look sharp on phones, tablets and laptops, because that's where your customers are.</p></div>
+        <div class="card rv d3"><div class="ico bg-p"><svg class="i"><use href="#i-link"/></svg></div><h3>A private preview</h3><p>See the real website on a link only you have. Pin notes right on the page instead of describing changes.</p></div>
+        <div class="card rv d4"><div class="ico bg-g"><svg class="i"><use href="#i-rocket"/></svg></div><h3>We take it live</h3><p>Once you approve, we connect your domain and launch. You never have to touch the technical side.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="story" id="how" data-bg="#FFF6DC">
+    <div class="story-pin">
+      <div class="wrap">
+        <div class="story-grid">
+          <div>
+            <span class="kicker">how it works</span>
+            <div class="steps-nav" id="steps-nav"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+            <div class="step-texts">
+              <div class="step-text on"><span class="step-num">01 · Tell us</span><h3>Share your idea. We design it.</h3><p>A quick chat about your business, your customers and what you need. Then our team designs and builds your website from scratch.</p></div>
+              <div class="step-text"><span class="step-num">02 · Get your link</span><h3>Your preview lands on WhatsApp.</h3><p>No logins and nothing to install. Tap the link and your new website opens. If it has a PIN, type the one we sent you.</p></div>
+              <div class="step-text"><span class="step-num">03 · Review</span><h3>Check it. Tap. Tell us.</h3><p>Switch between desktop, tablet and phone. Tap any spot to pin a note right there. We see every note exactly where you left it.</p></div>
+              <div class="step-text"><span class="step-num">04 · Approve and launch</span><h3>Love it? We go live.</h3><p>One tap on Approve tells us you're happy. We polish the final details, connect your domain and launch your website.</p></div>
+            </div>
+          </div>
+
+          <div class="scenes" id="scenes">
+            <div class="blob"></div>
+            <!-- 1 -->
+            <div class="scene on">
+              <div class="brief">
+                <h5><svg class="i"><use href="#i-brief"/></svg>Your brief</h5>
+                <ul>
+                  <li><svg class="i"><use href="#i-check"/></svg>What your business does</li>
+                  <li><svg class="i"><use href="#i-check"/></svg>Who your customers are</li>
+                  <li><svg class="i"><use href="#i-check"/></svg>Your colours and logo</li>
+                  <li><svg class="i"><use href="#i-check"/></svg>Pages you need</li>
+                </ul>
+              </div>
+              <div class="canvas">
+                <div class="swatches"><i style="background:var(--yellow)"></i><i style="background:var(--ink)"></i><i style="background:var(--pink)"></i><i style="background:var(--blue)"></i></div>
+                <div class="cimg"></div>
+                <div class="cl ink"></div><div class="cl"></div><div class="cl s"></div>
+              </div>
+              <svg class="i pen" viewBox="0 0 24 24"><use href="#i-pen"/></svg>
+              <svg class="f spark" viewBox="0 0 24 24" style="right:8cqw;top:18cqh"><use href="#i-star"/></svg>
+              <svg class="f spark s2" viewBox="0 0 24 24" style="left:46cqw;bottom:6cqh"><use href="#i-star"/></svg>
+            </div>
+            <!-- 2 -->
+            <div class="scene">
+              <div class="phone"><div class="scr">
+                <div class="wa-head"><div class="av"><img src="/favicon.png" alt=""></div><div>Yenoh<small>online</small></div></div>
+                <div class="chat">
+                  <div class="bub">Hi! Your new website is ready to see.</div>
+                  <div class="bub">Tap to open it:
+                    <div class="linkcard"><div class="lc-img"><img src="/yenoh-logo.png" alt=""></div><div class="lc-t"><b>Website sample · Yenoh</b><u>pages.yenoh.in/your-business</u></div></div>
+                  </div>
+                  <div class="bub">Your PIN is <b>4821</b></div>
+                  <div class="bub me">Opening it now!</div>
+                </div>
+              </div></div>
+              <div class="badge b1"><svg class="i"><use href="#i-lock"/></svg>Only your link opens it</div>
+              <div class="badge b2"><svg class="i"><use href="#i-bolt"/></svg>No login. No app.</div>
+            </div>
+            <!-- 3 -->
+            <div class="scene">
+              <div class="dev-switch" id="dev-switch">
+                <span class="on"><svg class="i"><use href="#i-desk"/></svg>Desktop</span>
+                <span><svg class="i"><use href="#i-tab"/></svg>Tablet</span>
+                <span><svg class="i"><use href="#i-phone"/></svg>Phone</span>
+              </div>
+              <div class="morph" id="morph">
+                <div class="mtop"><i></i><i></i><i></i></div>
+                <div class="mbody">
+                  <div class="row"><div class="bl ink"></div><div class="bl" style="width:40%;justify-self:end"></div></div>
+                  <div class="row"><div class="bl hero"></div><div style="display:grid;gap:6px;align-content:center"><div class="bl ink"></div><div class="bl"></div><div class="bl" style="width:60%"></div></div></div>
+                  <div class="row r2"><div class="bl card2"></div><div class="bl card2"></div></div>
+                </div>
+              </div>
+              <div class="mpin p1" style="left:36%;top:38%">1</div>
+              <div class="note mnote" style="left:calc(36% + 32px);top:31%">brighter colour?</div>
+              <div class="mpin p2" style="left:52%;top:70%">2</div>
+              <div class="note mnote n2" style="left:calc(52% + 32px);top:63%">add our number</div>
+            </div>
+            <!-- 4 -->
+            <div class="scene">
+              <div class="approve-card">
+                <h4>Approve this design?</h4>
+                <p>This tells Yenoh you're happy and we can go ahead.</p>
+                <div class="field"><span>Priya Sharma</span></div>
+                <span class="fakebtn"><svg class="i"><use href="#i-check"/></svg>Yes, approve</span>
+                <div class="stamp">APPROVED</div>
+              </div>
+              <div class="golive"><i></i> yourbusiness.com is going live</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE DOOR: the only way into the preview room -->
+  <section class="gate full" id="enter" data-bg="#F6C000">
+    <div class="wrap">
+      <div class="gate-scene" id="gate-scene">
+        <div class="gate-copy">
+          <div class="gate-head">
+            <h2 class="big rv">Your website is<br>behind this door.</h2>
+            <p class="lead rv d1">Step through and see what opening your own preview feels like.</p>
+          </div>
+          <div class="gate-cta rv d2"><button type="button" class="btn btn-enter" id="portal">Enter <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+        </div>
+        <div class="door" id="door" aria-hidden="true">
+          <div class="door-hole"><div class="door-sky" id="door-sky"></div></div>
+          <div class="door-leaf">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <div class="pane top"><img src="/yenoh-logo.png" alt=""></div>
+            <div class="pane"></div><div class="pane"></div>
+            <i class="knob"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYGROUND -->
+  <section class="play" id="try" role="dialog" aria-modal="true" aria-label="Try a sample preview" tabindex="-1">
+    <div class="wrap">
+      <div class="room-top"><button type="button" class="btn btn-sm ghost room-back" id="room-back"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg> Back to the site</button></div>
+      <div class="play-head">
+        <div>
+          <span class="kicker rv">try it yourself</span>
+          <h2 class="big rv d1">This is how you'll<br>review your website.</h2>
+          <p class="lead rv d2">A working copy of the Yenoh preview, with a made-up café inside. Play with it the way you'll play with yours.</p>
+        </div>
+        <ol class="play-tasks rv d3" id="tasks">
+          <li data-t="device"><b>1</b><span>Switch to the phone view</span></li>
+          <li data-t="pin"><b>2</b><span>Pin a note on the page</span></li>
+          <li data-t="approve"><b>3</b><span>Approve the design</span></li>
+        </ol>
+      </div>
+
+      <div class="pv rv" id="pv">
+        <div class="pv-bar">
+          <img src="/yenoh-logo.png" alt="Yenoh"><span class="tag">Sample</span><span class="ttl">Ember &amp; Bean Café</span>
+          <div class="pv-devs" role="group" aria-label="Preview size">
+            <button type="button" class="on" data-dev="desktop" aria-label="Desktop"><svg class="i"><use href="#i-desk"/></svg><span>Desktop</span></button>
+            <button type="button" data-dev="tablet" aria-label="Tablet"><svg class="i"><use href="#i-tab"/></svg><span>Tablet</span></button>
+            <button type="button" data-dev="phone" aria-label="Mobile"><svg class="i"><use href="#i-phone"/></svg><span>Mobile</span></button>
+          </div>
+          <div class="pv-act">
+            <button type="button" id="pv-fb" data-cursor="Pin" aria-label="Feedback"><svg class="i"><use href="#i-msg"/></svg><span>Feedback</span><em id="pv-count">0</em></button>
+            <button type="button" class="y" id="pv-ok" data-cursor="Yes!" aria-label="Approve"><svg class="i"><use href="#i-check"/></svg><span>Approve</span></button>
+          </div>
+        </div>
+        <div class="pv-hint"><svg class="i"><use href="#i-pin"/></svg>Tap anywhere on the page to pin a note there. <button type="button" class="btn btn-sm" id="pv-done" style="padding:3px 12px">Done</button></div>
+        <div class="pv-stage">
+          <div class="pv-device" id="pv-device">
+            <div class="cafe">
+              <div class="cafe-nav"><div class="cafe-logo">Ember<span>&amp;</span>Bean</div><div class="cafe-links"><span>Menu</span><span>Story</span><span>Visit</span></div><span class="cafe-order">Order</span></div>
+              <div class="cafe-hero">
+                <div>
+                  <h3>Coffee that<br>feels like <em>home.</em></h3>
+                  <p>Small-batch roasts, warm cardamom buns and a corner seat with your name on it. Open daily from 7am.</p>
+                  <div class="cafe-btns"><span>See the menu</span><span>Find us</span></div>
+                </div>
+                <div class="cafe-art"><i class="steam"></i><i class="steam"></i><i class="steam"></i><div class="cup"></div></div>
+              </div>
+              <div class="cafe-menu">
+                <h4>Today's favourites</h4>
+                <div class="cafe-items">
+                  <div class="cafe-item"><span class="pr">₹180</span><div class="em"><svg class="i"><use href="#i-cup"/></svg></div><b>Masala Latte</b><small>Spiced, silky, warming</small></div>
+                  <div class="cafe-item"><span class="pr">₹140</span><div class="em"><svg class="i"><use href="#i-bread"/></svg></div><b>Butter Croissant</b><small>Baked every morning</small></div>
+                  <div class="cafe-item"><span class="pr">₹220</span><div class="em"><svg class="i"><use href="#i-cake"/></svg></div><b>Honey Cake</b><small>A family recipe</small></div>
+                </div>
+              </div>
+              <div class="cafe-foot"><span>12 Park Street · Open 7am to 10pm</span><span>@emberandbean</span></div>
+            </div>
+          </div>
+        </div>
+        <aside class="pv-notes" id="pv-notes"><h5>Feedback <button type="button" id="pv-close" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></h5><p class="empty" id="pv-empty">No notes yet. Tap on the page to add one.</p><ol id="pv-list"></ol></aside>
+        <div class="pv-approved" id="pv-approved"><div class="box"><div class="stampbig">APPROVED</div><p>That's the moment. Yenoh gets notified and starts getting your website ready to go live.</p><button type="button" class="btn btn-sm" id="pv-reset">Play again</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE BUILD -->
+  <section class="full" id="build" data-bg="#FAF9F6" style="padding-block: clamp(80px, 12vh, 140px)">
+    <div class="wrap">
+      <span class="kicker rv">what we build</span>
+      <h2 class="big rv d1">Websites for businesses<br>that want to be found.</h2>
+      <p class="lead rv d2">Whatever you do, we'll build a site that explains it clearly and makes it easy for customers to reach you.</p>
+      <div class="builds">
+        <div class="card build rv d1"><div class="thumb" style="background:#FFF1E6"><i></i><b style="background:linear-gradient(135deg,#FFD9B8,var(--orange))"></b><i></i><i style="width:70%"></i></div><div class="ico bg-y"><svg class="i"><use href="#i-store"/></svg></div><h3>Shops and restaurants</h3><p>Menus, products, opening hours and a clear way to order or visit.</p></div>
+        <div class="card build rv d2"><div class="thumb" style="background:#EAF6FF"><i></i><b style="background:linear-gradient(135deg,#CDEBFF,var(--blue))"></b><i></i><i style="width:70%"></i></div><div class="ico bg-b"><svg class="i"><use href="#i-heart"/></svg></div><h3>Clinics and services</h3><p>Show what you offer, build trust and let people book or call in one tap.</p></div>
+        <div class="card build rv d3"><div class="thumb" style="background:#FFEFF4"><i></i><b style="background:linear-gradient(135deg,#FFD3E1,var(--pink))"></b><i></i><i style="width:70%"></i></div><div class="ico bg-p"><svg class="i"><use href="#i-brief"/></svg></div><h3>Consultants and firms</h3><p>A professional home for your services, your story and your enquiries.</p></div>
+        <div class="card build rv d1"><div class="thumb" style="background:#ECFAF0"><i></i><b style="background:linear-gradient(135deg,#CFF5DC,#5BD08A)"></b><i></i><i style="width:70%"></i></div><div class="ico bg-g"><svg class="i"><use href="#i-user"/></svg></div><h3>Personal brands</h3><p>Portfolios and profile sites that make a strong first impression.</p></div>
+        <div class="card build rv d2"><div class="thumb" style="background:#FFF8DC"><i></i><b style="background:linear-gradient(135deg,#FFF0B3,var(--yellow))"></b><i></i><i style="width:70%"></i></div><div class="ico bg-y"><svg class="i"><use href="#i-file"/></svg></div><h3>Landing pages</h3><p>One focused page for a launch, an offer or a campaign.</p></div>
+        <div class="card build rv d3"><div class="thumb" style="background:#F2EFE7"><i></i><b style="background:linear-gradient(135deg,#E8E5DD,#BDB7A8)"></b><i></i><i style="width:70%"></i></div><div class="ico" style="background:#fff"><svg class="i"><use href="#i-star"/></svg></div><h3>Something else?</h3><p>Tell us what you have in mind. If it's a website, we'd love to hear about it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVATE -->
+  <section class="full" id="private" data-bg="#FAF9F6" style="padding-block: clamp(80px, 12vh, 140px)">
+    <div class="wrap">
+      <span class="kicker rv">private until launch</span>
+      <h2 class="big rv d1">Your preview stays<br>between us.</h2>
+      <p class="lead rv d2">Until you're ready to launch, your new website sits behind a gate. We control who gets in and for how long.</p>
+      <div class="locks">
+        <div class="card lock rv d1">
+          <div class="viz"><div class="toggle on" id="tgl" role="switch" aria-checked="true" aria-label="Preview on or off"></div><span class="toggle-label" id="tgl-l">Open for you</span></div>
+          <h3>On and off</h3><p>We can pause your preview at any time. The link simply stops opening until it's back on.</p>
+        </div>
+        <div class="card lock rv d2">
+          <div class="viz"><div class="pinpad" id="pinpad"><i></i><i></i><i></i><i></i></div></div>
+          <h3>PIN lock</h3><p>Add a PIN so even a forwarded link stays shut. Only people with the PIN can look.</p>
+        </div>
+        <div class="card lock rv d3">
+          <div class="viz"><div class="count"><div><b id="cd-d">07</b><small>days</small></div><div><b id="cd-h">00</b><small>hrs</small></div><div><b id="cd-m">00</b><small>min</small></div></div></div>
+          <h3>A last day</h3><p>Set a date when the preview stops opening. After that, it quietly locks itself.</p>
+        </div>
+        <div class="card lock rv d4">
+          <div class="viz"><div class="search-bar"><svg class="i"><use href="#i-search"/></svg>your new website</div><div class="noeye"><svg class="i"><use href="#i-eye"/></svg></div></div>
+          <h3>Hidden from Google</h3><p>Search engines can't find or list your preview, so your launch stays a surprise.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OLD vs NEW -->
+  <section class="full" id="faq" data-bg="#FAF9F6" style="padding-block: clamp(80px, 12vh, 140px)">
+    <div class="wrap faq-grid">
+      <div>
+        <span class="kicker rv">questions</span>
+        <h2 class="big rv d1">Good to know.</h2>
+        <p class="lead rv d2">Anything else on your mind? Message us on WhatsApp and a real person will answer.</p>
+      </div>
+      <div>
+        <details class="rv"><summary>How do I get started?</summary><p>Message us on WhatsApp with a few lines about your business. We'll talk through what you need, then share a plan, a price and a timeline before any work begins.</p></details>
+        <details class="rv"><summary>Do I need an account or an app to see my preview?</summary><p>No. Just open the link we send you in any browser, on your phone or computer. If it has a PIN, type it once and you're in.</p></details>
+        <details class="rv"><summary>Can my partner or team review it too?</summary><p>Yes. Share the link (and PIN) with anyone you like. Everyone can leave notes, and we see them all in one place.</p></details>
+        <details class="rv"><summary>What if I want changes?</summary><p>Pin a note on the page where you want the change. We'll update the preview and send you the same link to check again.</p></details>
+        <details class="rv"><summary>What happens after I approve?</summary><p>We get notified right away, finish the final polish, connect your domain and launch your website. We'll keep you posted at every step.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final full" id="start" data-bg="#FAF9F6">
+    <div class="wrap final-grid" style="margin-block:auto">
+      <div>
+        <h2 class="rv">Let's build<br>yours <span class="o"><svg class="i"><use href="#i-arrow-up"/></svg></span> next.</h2>
+        <p class="rv d1">Tell us about your business. We'll design your website and send you a private link to see it before anyone else does.</p>
+      </div>
+      <form class="ask rv d2" id="ask" novalidate>
+        <div><label for="ask-name">Your name</label><input type="text" id="ask-name" autocomplete="name" maxlength="80" required aria-describedby="ask-name-e"><span class="err" id="ask-name-e"></span></div>
+        <div><label for="ask-biz">Business name</label><input type="text" id="ask-biz" autocomplete="organization" maxlength="100" required aria-describedby="ask-biz-e"><span class="err" id="ask-biz-e"></span></div>
+        <fieldset><legend>What do you need?</legend>
+          <div class="opts">
+            <label><input type="radio" name="need" value="A new website" checked><span>A new website</span></label>
+            <label><input type="radio" name="need" value="A redesign"><span>A redesign</span></label>
+            <label><input type="radio" name="need" value="A landing page"><span>A landing page</span></label>
+            <label><input type="radio" name="need" value="Not sure yet"><span>Not sure yet</span></label>
+          </div>
+        </fieldset>
+        <div><label for="ask-more">Anything else? <small>(optional)</small></label><textarea id="ask-more" rows="3" maxlength="800"></textarea></div>
+        <button type="submit" class="btn"><svg class="i" aria-hidden="true"><use href="#i-wa"/></svg>Send on WhatsApp</button>
+        <p id="ask-note" role="status">This opens WhatsApp with your message ready to send.</p>
+      </form>
+    </div>
+    <footer>
+      <div class="wrap">
+        <div class="foot">
+          <a href="https://yenoh.in" target="_blank" rel="noopener"><img src="/yenoh-logo.png" alt="Yenoh" width="59" height="24"></a>
+          <span>Got a preview link from us? Just open it.</span>
+          <span>© <span id="yr"></span> <a href="https://yenoh.in" target="_blank" rel="noopener">yenoh.in</a></span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <script>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    $("#yr").textContent = new Date().getFullYear();
+
+    /* ---------- smooth wheel scrolling (desktop mouse/trackpad only) ---------- */
+    let smoothTo = (y) => scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    let jumpTo = (y) => scrollTo(0, y);
+    if (fine && !reduce) {
+      let target = scrollY, current = scrollY, running = false;
+      const maxY = () => document.documentElement.scrollHeight - innerHeight;
+      let prev = 0;
+      const step = (t) => {
+        const dt = clamp((t - prev) / 1000, .001, .05); prev = t;
+        current += (target - current) * (1 - Math.exp(-4.7 * dt)); // same feel at any refresh rate
+        if (Math.abs(target - current) < 0.4) { current = target; running = false; }
+        scrollTo(0, current);
+        if (running) requestAnimationFrame(step);
+      };
+      const go = () => { if (!running) { running = true; current = scrollY; prev = performance.now(); requestAnimationFrame(step); } };
+      addEventListener("wheel", (e) => {
+        if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+        if (e.target.closest("textarea, .pv-notes, .play, .warp")) return;
+        e.preventDefault();
+        if (!running) target = scrollY;
+        target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 36 : 1), 0, maxY());
+        go();
+      }, { passive: false });
+      addEventListener("scroll", () => { if (!running) target = current = scrollY; }, { passive: true });
+      smoothTo = (y) => { target = clamp(y, 0, maxY()); go(); };
+      jumpTo = (y) => { running = false; target = current = clamp(y, 0, maxY()); scrollTo(0, current); };
+    }
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute("href");
+      const el = id === "#top" ? null : $(id);
+      if (id !== "#top" && !el) return;
+      e.preventDefault();
+      smoothTo(el ? el.getBoundingClientRect().top + scrollY : 0);
+    });
+
+    /* ---------- reveal ---------- */
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12, rootMargin: "0px 0px -6% 0px" });
+    $$(".rv").forEach((el) => io.observe(el));
+
+    /* ---------- hero rotator ---------- */
+    const rot = $$("#rotator > span"), rotBox = $("#rotator");
+    let ri = 0;
+    const fitRot = () => (rotBox.style.width = rot[ri].offsetWidth + "px");
+    document.fonts.ready.then(fitRot); addEventListener("resize", fitRot);
+    if (!reduce) setInterval(() => {
+      const prev = ri;
+      rot[prev].classList.replace("on", "out");
+      setTimeout(() => rot[prev].classList.remove("out"), 1200);
+      ri = (ri + 1) % rot.length; rot[ri].classList.add("on"); fitRot();
+    }, 4500);
+
+    /* ---------- hero: the headline word gets selected and measured ---------- */
+    const mega = $("#mega");
+    setTimeout(() => mega.classList.add("settled"), reduce ? 0 : 2200);
+
+    /* ---------- hero: design → link → feedback → approved, on a loop ---------- */
+    const br = $("#browser"), urlEl = $("#url-typed"), fcur = $("#fcur"), imgw = $("#imgw");
+    const stat = $("#hstatus"), statT = $("#hstatus-t");
+    function placeGuides() {
+      $("#sel-tag").textContent = `${imgw.offsetWidth} × ${imgw.offsetHeight}`;
+    }
+    placeGuides(); addEventListener("resize", placeGuides); document.fonts.ready.then(placeGuides);
+    const setStatus = (txt, cls = "") => { stat.className = "status " + cls; void stat.offsetWidth; stat.classList.add("flip"); statT.textContent = txt; };
+    const moveCur = (l, t) => { fcur.style.left = l; fcur.style.top = t; };
+    const click = async () => { fcur.classList.remove("click"); void fcur.offsetWidth; fcur.classList.add("click"); await sleep(350); };
+    const on = (id, v = true) => $(id).classList.toggle("on", v);
+    async function typeUrl(t) { urlEl.textContent = ""; for (const ch of t) { urlEl.textContent += ch; await sleep(70); } }
+    async function heroLoop() {
+      while (true) {
+        br.className = "browser";
+        ["#hpin1", "#hpin2", "#hnote1", "#hnote2", "#hstamp"].forEach((s) => on(s, false));
+        $("#hp-fb").classList.remove("y");
+        setStatus("Designing");
+        urlEl.textContent = "draft / your-business";
+        moveCur("80%", "92%");
+        await sleep(1400);
+        br.classList.add("build"); await sleep(2200);
+        moveCur("84%", "52%"); await sleep(2000); await click();
+        br.classList.add("selecting"); await sleep(900);
+        br.classList.add("placed"); moveCur("77%", "45%"); await sleep(2000);
+        br.classList.remove("selecting"); br.classList.add("fill"); await sleep(2600);
+        setStatus("Ready to review", "review");
+        await typeUrl("pages.yenoh.in/your-business"); await sleep(600);
+        br.classList.add("bar"); await sleep(1800);
+        moveCur("73%", "9%"); await sleep(2000); $("#hp-fb").classList.add("press"); await click(); $("#hp-fb").classList.remove("press"); $("#hp-fb").classList.add("y"); await sleep(600);
+        moveCur("51%", "46%"); await sleep(2000); await click(); on("#hpin1"); await sleep(700); on("#hnote1"); await sleep(2400);
+        moveCur("15%", "80%"); await sleep(2000); await click(); on("#hpin2"); await sleep(700); on("#hnote2"); await sleep(2400);
+        moveCur("88%", "9%"); await sleep(2000); $("#hp-ok").classList.add("press"); await click(); $("#hp-ok").classList.remove("press");
+        on("#hstamp"); setStatus("Approved", "ok"); await sleep(5000);
+      }
+    }
+    if (!reduce) heroLoop();
+    else { br.className = "browser build placed fill bar"; urlEl.textContent = "pages.yenoh.in/your-business"; setStatus("Ready to review", "review"); }
+
+    /* ---------- statement words ---------- */
+    const st = $("#statement");
+    const hl = new Set(["private", "real", "phone", "right"]);
+    st.innerHTML = st.textContent.trim().split(/\s+/).map((w) => {
+      const clean = w.toLowerCase().replace(/[^a-z']/g, "");
+      return `<span class="w${hl.has(clean) ? " hl" : ""}">${w}</span>`;
+    }).join(" ");
+    const words = $$(".w", st);
+
+    /* ---------- story ---------- */
+    const story = $("#how"), stepTexts = $$(".step-text"), scenes = $$(".scene"), bars = $$("#steps-nav b");
+    let curStep = -1, morphT = null;
+    function setStep(i) {
+      if (i === curStep) return; curStep = i;
+      stepTexts.forEach((t, k) => t.classList.toggle("on", k === i));
+      scenes.forEach((s, k) => { s.classList.remove("on"); if (k === i) { void s.offsetWidth; s.classList.add("on"); } });
+      clearInterval(morphT);
+      if (i === 2) {
+        const m = $("#morph"), sw = $$("#dev-switch span"), cls = ["", "tab", "pho"]; let k = 0;
+        const tick = () => { m.className = "morph " + cls[k]; sw.forEach((s, j) => s.classList.toggle("on", j === k)); k = (k + 1) % 3; };
+        tick(); morphT = setInterval(tick, 3400);
+      }
+    }
+
+    /* ---------- themed sections: blend the page colour ---------- */
+    const themed = $$("[data-bg]");
+    const meta = $('meta[name="theme-color"]');
+    let theme = "";
+    function setTheme() {
+      const mid = innerHeight * .5;
+      let pick = themed[0];
+      for (const s of themed) { const r = s.getBoundingClientRect(); if (r.top <= mid && r.bottom > mid) { pick = s; break; } }
+      const key = pick.dataset.bg + (pick.hasAttribute("data-dark") ? "d" : "");
+      if (key === theme) return; theme = key;
+      const dark = pick.hasAttribute("data-dark");
+      const s = document.body.style;
+      s.setProperty("--bg", pick.dataset.bg);
+      s.setProperty("--fg", dark ? "#FAF9F6" : "#1E1E1E");
+      s.setProperty("--muted", dark ? "rgba(250,249,246,.72)" : "rgba(30,30,30,.7)");
+      document.body.classList.toggle("dark", dark);
+      meta.setAttribute("content", pick.dataset.bg);
+    }
+
+    /* ---------- scroll loop ---------- */
+    const nav = $("#nav"), prog = $("#progress");
+    let lastY = scrollY, ticking = false;
+    function frame() {
+      ticking = false;
+      const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+      prog.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+      if (Math.abs(y - lastY) > 4) { nav.classList.toggle("hide", y > lastY && y > 500); lastY = y; }
+      setTheme();
+
+      const sr = st.getBoundingClientRect();
+      const sp = clamp((innerHeight * .9 - sr.top) / (sr.height + innerHeight * .35), 0, 1);
+      const lit = Math.round(sp * words.length);
+      words.forEach((w, k) => w.classList.toggle("lit", k < lit));
+
+      const r = story.getBoundingClientRect();
+      const p = clamp(-r.top / (story.offsetHeight - innerHeight), 0, .9999);
+      setStep(Math.floor(p * 4));
+      bars.forEach((b, k) => (b.style.transform = `scaleX(${clamp(p * 4 - k, 0, 1)})`));
+
+    }
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+    frame();
+
+    /* ---------- private cards ---------- */
+    const tgl = $("#tgl"), tglL = $("#tgl-l");
+    const setT = (v) => { tgl.classList.toggle("on", v); tgl.setAttribute("aria-checked", v); tglL.textContent = v ? "Open for you" : "Paused"; };
+    tgl.addEventListener("click", () => setT(!tgl.classList.contains("on")));
+    if (!reduce) setInterval(() => setT(!tgl.classList.contains("on")), 5000);
+
+    const pins = $$("#pinpad i"), pad = $("#pinpad"), code = "4821";
+    async function pinLoop() {
+      while (true) {
+        pad.classList.remove("ok"); pins.forEach((p) => { p.classList.remove("f"); p.textContent = ""; });
+        await sleep(800);
+        for (let k = 0; k < 4; k++) { pins[k].textContent = code[k]; pins[k].classList.add("f"); await sleep(700); pins[k].textContent = "•"; }
+        await sleep(300); pad.classList.add("ok"); pins.forEach((p) => p.classList.remove("f")); await sleep(3200);
+      }
+    }
+    if (!reduce) pinLoop(); else pins.forEach((p) => (p.textContent = "•"));
+
+    const until = Date.now() + 7 * 864e5 - 1, p2 = (n) => String(n).padStart(2, "0");
+    function tickCd() {
+      let s = Math.max(0, Math.floor((until - Date.now()) / 1000));
+      $("#cd-d").textContent = p2(Math.floor(s / 86400)); s %= 86400;
+      $("#cd-h").textContent = p2(Math.floor(s / 3600)); s %= 3600;
+      $("#cd-m").textContent = p2(Math.floor(s / 60));
+    }
+    tickCd(); setInterval(tickCd, 1000);
+
+    /* ---------- playground ---------- */
+    const pv = $("#pv"), dev = $("#pv-device"), notesBox = $("#pv-notes"), list = $("#pv-list"), countEl = $("#pv-count");
+    const done = (t) => $(`#tasks [data-t="${t}"]`).classList.add("done");
+    const closeForms = () => $$(".pform", dev).forEach((f) => f.remove());
+    let notes = 0;
+    $$(".pv-devs button").forEach((b) => b.addEventListener("click", () => {
+      $$(".pv-devs button").forEach((x) => x.classList.toggle("on", x === b));
+      dev.className = "pv-device " + (b.dataset.dev === "desktop" ? "" : b.dataset.dev);
+      closeForms();
+      if (b.dataset.dev === "phone") done("device");
+    }));
+    const setCommenting = (v) => { pv.classList.toggle("commenting", v); $("#pv-fb").classList.toggle("active", v); if (v && innerWidth > 760) notesBox.classList.add("open"); if (!v) closeForms(); };
+    $("#pv-fb").addEventListener("click", () => {
+      const v = !pv.classList.contains("commenting");
+      setCommenting(v);
+      if (!v && innerWidth <= 760 && notes) notesBox.classList.add("open");
+    });
+    $("#pv-done").addEventListener("click", () => setCommenting(false));
+    $("#pv-close").addEventListener("click", () => { notesBox.classList.remove("open"); setCommenting(false); });
+
+    dev.addEventListener("click", (e) => {
+      if (!pv.classList.contains("commenting") || e.target.closest(".pform, .ppin")) return;
+      closeForms();
+      const r = dev.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 100, y = e.clientY - r.top;
+      const f = document.createElement("form");
+      f.className = "pform";
+      const fw = Math.min(240, r.width - 16);
+      f.style.left = clamp(e.clientX - r.left - 14, 8, r.width - fw - 8) + "px";
+      f.style.top = y + 12 + "px";
+      f.innerHTML = `<textarea rows="2" maxlength="200" required placeholder="What should change here?"></textarea><div class="r"><button type="button">Cancel</button><button class="y" type="submit">Save note</button></div>`;
+      dev.appendChild(f);
+      const ta = $("textarea", f); setTimeout(() => ta.focus({ preventScroll: true }), 40);
+      $("button[type=button]", f).addEventListener("click", () => f.remove());
+      ta.addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); f.requestSubmit(); } });
+      f.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const text = ta.value.trim(); if (!text) return;
+        notes++;
+        const pin = document.createElement("div");
+        pin.className = "ppin"; pin.textContent = notes; pin.title = text;
+        pin.style.left = x + "%"; pin.style.top = y + "px";
+        dev.appendChild(pin);
+        const li = document.createElement("li"); li.innerHTML = `<b>${notes}</b><span></span>`; li.lastChild.textContent = text; list.appendChild(li);
+        $("#pv-empty").hidden = true; countEl.textContent = notes;
+        f.remove(); done("pin");
+      });
+    });
+
+    $("#pv-ok").addEventListener("click", () => { setCommenting(false); notesBox.classList.remove("open"); $("#pv-approved").classList.add("on"); done("approve"); burst(); });
+    $("#pv-reset").addEventListener("click", () => {
+      $("#pv-approved").classList.remove("on");
+      notes = 0; list.innerHTML = ""; $("#pv-empty").hidden = false; countEl.textContent = "0";
+      $$(".ppin", dev).forEach((p) => p.remove()); notesBox.classList.remove("open");
+      $$("#tasks li").forEach((l) => l.classList.remove("done"));
+      $('.pv-devs button[data-dev="desktop"]').click();
+    });
+
+
+    /* ---------- enquiry form: writes the message, WhatsApp sends it ---------- */
+    const ask = $("#ask");
+    const checkField = (el, msg) => {
+      const bad = !el.value.trim();
+      el.classList.toggle("bad", bad); el.setAttribute("aria-invalid", bad); $(`#${el.id}-e`).textContent = bad ? msg : "";
+      return !bad;
+    };
+    const askFields = [[$("#ask-name"), "Please add your name."], [$("#ask-biz"), "Please add your business name."]];
+    askFields.forEach(([el, msg]) => el.addEventListener("input", () => { if (el.classList.contains("bad")) checkField(el, msg); }));
+    ask.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const wrong = askFields.filter(([el, msg]) => !checkField(el, msg));
+      if (wrong.length) { wrong[0][0].focus(); return; }
+      const more = $("#ask-more").value.trim();
+      const text = [`Hi Yenoh, I'm ${$("#ask-name").value.trim()}.`, `Business: ${$("#ask-biz").value.trim()}`, `I need: ${$("input[name=need]:checked", ask).value}`, more && `Details: ${more}`].filter(Boolean).join("\n");
+      const url = "https://wa.me/917986704293?text=" + encodeURIComponent(text);
+      const a = document.createElement("a"); a.href = url; a.textContent = "Open WhatsApp"; a.target = "_blank"; a.rel = "noopener";
+      $("#ask-note").replaceChildren("Press send in WhatsApp to reach us. Didn't open? ", a);
+      a.click();
+    });
+
+    /* ---------- the preview room: Enter → time-machine warp → playground ---------- */
+    const warp = $("#warp"), wc = $("#warp-c"), wctx = wc.getContext("2d"), wlabel = $("#warp-date");
+    const portal = $("#portal"), play = $("#try"), flashEl = $("#flash");
+    let stars = [], sraf = 0, st0 = 0, sPrev = 0;
+    function startStars() {
+      const d = Math.min(devicePixelRatio || 1, 2);
+      wc.width = innerWidth * d; wc.height = innerHeight * d; wctx.setTransform(d, 0, 0, d, 0, 0);
+      const n = innerWidth < 700 ? 260 : 560;
+      stars = Array.from({ length: n }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random() * .9 + .1, c: Math.random() < .3 ? "246,192,0" : "250,249,246" }));
+      wctx.fillStyle = "#1E1E1E"; wctx.fillRect(0, 0, innerWidth, innerHeight);
+      st0 = sPrev = performance.now(); cancelAnimationFrame(sraf); sraf = requestAnimationFrame(drawStars);
+    }
+    function drawStars(t) {
+      const k = clamp((t - st0) / 5600, 0, 1), dt = clamp((t - sPrev) / 1000, 0, .05); sPrev = t;
+      const speed = (.06 + k * k * .6) * dt; // per second, so it looks the same on 60Hz and 144Hz screens
+      const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, f = Math.max(W, H) * .5;
+      wctx.fillStyle = `rgba(30,30,30,${.55 - k * .35})`; wctx.fillRect(0, 0, W, H);
+      for (const s of stars) {
+        const pz = s.z; s.z -= speed;
+        if (s.z <= .02) { s.x = Math.random() * 2 - 1; s.y = Math.random() * 2 - 1; s.z = 1; continue; }
+        const a = Math.min(1, (1 - s.z) * 1.5);
+        wctx.strokeStyle = `rgba(${s.c},${a})`; wctx.lineWidth = Math.max(.6, (1 - s.z) * 3.2);
+        wctx.beginPath(); wctx.moveTo(cx + s.x / pz * f, cy + s.y / pz * f); wctx.lineTo(cx + s.x / s.z * f, cy + s.y / s.z * f); wctx.stroke();
+      }
+      sraf = requestAnimationFrame(drawStars);
+    }
+    function rollStages(ms) {
+      const steps = ["Design", "Preview", "Feedback", "Launch day"], t0 = performance.now();
+      let shown = 0;
+      (function tick(t) {
+        const k = clamp((t - t0) / ms, 0, 1), i = Math.min(steps.length - 1, Math.floor(k * steps.length));
+        if (i !== shown) { shown = i; wlabel.classList.add("swap"); setTimeout(() => { wlabel.textContent = steps[i]; wlabel.classList.remove("swap"); }, 280); }
+        if (k < 1) requestAnimationFrame(tick);
+      })(t0);
+    }
+    const gate = $("#enter"), scene = $("#gate-scene"), door = $("#door"), sky = $("#door-sky"), backBtn = $("#room-back");
+    let warping = false, roomOpen = false, savedY = 0, timers = [], zraf = 0;
+    const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+    /* everything behind the room is switched off while it is open */
+    const outside = [...document.body.children].filter((el) => el !== play && !/^(SCRIPT|STYLE|svg)$/i.test(el.tagName));
+    play.inert = true;
+    function openRoom() {
+      roomOpen = true;
+      if (reduce) savedY = scrollY;
+      outside.forEach((el) => (el.inert = true)); play.inert = false;
+      document.documentElement.classList.add("in-room");
+      play.scrollTop = 0;
+      $$(".rv", play).forEach((el) => el.classList.add("in"));
+      play.classList.remove("arrive"); void play.offsetWidth; play.classList.add("open", "arrive");
+      meta.setAttribute("content", "#1E1E1E");
+      history.pushState({ room: true }, "");
+      play.focus({ preventScroll: true });
+      const phoneBtn = $('.pv-devs [data-dev="phone"]');
+      setTimeout(() => { phoneBtn.classList.add("nudge"); setTimeout(() => phoneBtn.classList.remove("nudge"), 4800); }, 2000);
+    }
+    function closeRoom() {
+      if (!roomOpen) return;
+      roomOpen = false;
+      setCommenting(false); notesBox.classList.remove("open");
+      play.classList.remove("open", "arrive"); play.inert = true;
+      outside.forEach((el) => (el.inert = false));
+      document.documentElement.classList.remove("in-room");
+      jumpTo(savedY); requestAnimationFrame(() => jumpTo(savedY)); // come back exactly to the door
+      theme = ""; setTheme();
+      portal.focus({ preventScroll: true });
+    }
+    backBtn.addEventListener("click", () => history.back());
+    addEventListener("popstate", closeRoom);
+
+    /* walk through the door: the opening grows until it is the whole screen */
+    function walkThrough(ms) {
+      const r = sky.getBoundingClientRect(), b = scene.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const S = Math.max(W / r.width, H / r.height) * 1.1, t0 = performance.now();
+      scene.style.transformOrigin = `${cx - b.left}px ${cy - b.top}px`;
+      const step = (t) => {
+        const k = clamp((t - t0) / ms, 0, 1), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        const z = Math.pow(S, e), x = cx + (W / 2 - cx) * e, y = cy + (H / 2 - cy) * e, hw = r.width * z / 2, hh = r.height * z / 2;
+        scene.style.transform = `translate(${x - cx}px, ${y - cy}px) scale(${z})`;
+        warp.style.clipPath = `inset(${Math.max(0, y - hh)}px ${Math.max(0, W - x - hw)}px ${Math.max(0, H - y - hh)}px ${Math.max(0, x - hw)}px)`;
+        if (k < 1) zraf = requestAnimationFrame(step); else warp.style.clipPath = "";
+      };
+      step(t0);
+    }
+    function arrive() {
+      clearTimers();
+      warp.classList.remove("words");
+      flashEl.classList.remove("on"); void flashEl.offsetWidth; flashEl.classList.add("on");
+      later(() => {
+        cancelAnimationFrame(zraf); cancelAnimationFrame(sraf);
+        warp.classList.remove("on"); warp.style.clipPath = "";
+        gate.classList.remove("opening"); scene.style.transform = "";
+        document.documentElement.classList.remove("walking");
+        openRoom();
+      }, 1260);
+      later(() => { flashEl.classList.remove("on"); warping = false; }, 3050);
+    }
+    function enterRoom() {
+      if (warping || roomOpen) return;
+      if (reduce) { openRoom(); return; }
+      warping = true;
+      const r = door.getBoundingClientRect();
+      const off = r.top < 0 || r.bottom > innerHeight;
+      if (off) smoothTo(scrollY + r.top + r.height / 2 - innerHeight / 2);
+      later(() => {
+        savedY = scrollY; document.documentElement.classList.add("walking");
+        gate.classList.add("opening");
+        later(() => { wlabel.textContent = "Design"; startStars(); walkThrough(2600); warp.classList.add("on"); }, 1500);
+        later(() => { warp.classList.add("words"); rollStages(3400); }, 3500);
+        later(arrive, 6700);
+      }, off ? 1100 : 0);
+    }
+    portal.addEventListener("click", enterRoom);
+    door.addEventListener("click", enterRoom);
+    warp.addEventListener("click", () => { if (warp.classList.contains("words")) arrive(); });
+    let gateVisible = false;
+    new IntersectionObserver(([en]) => (gateVisible = en.intersectionRatio > .45), { threshold: [0, .45, 1] }).observe(gate);
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && roomOpen) { if ($(".pform", dev)) closeForms(); else history.back(); return; }
+      if (e.key !== "Enter" || roomOpen || !gateVisible || e.target.closest("textarea, input, button, a, summary")) return;
+      e.preventDefault(); enterRoom();
+    });
+
+    /* ---------- confetti ---------- */
+    const cv = $("#confetti"), ctx = cv.getContext("2d");
+    const colors = ["#F6C000", "#1E1E1E", "#FF8FB1", "#7CC4FF", "#1FAF5A", "#FFFFFF"];
+    let parts = [], raf = 0;
+    const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+    size(); addEventListener("resize", size);
+    function burst() {
+      if (reduce) return;
+      const r = $("#pv-ok").getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+      const n = innerWidth < 700 ? 90 : 160;
+      for (let i = 0; i < n; i++) {
+        const a = Math.random() * Math.PI * 2, v = 5 + Math.random() * 11;
+        parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 7, w: 6 + Math.random() * 7, h: 8 + Math.random() * 9, r: Math.random() * 6, vr: (Math.random() - .5) * .35, c: colors[i % colors.length], t: 0 });
+      }
+      if (!raf) raf = requestAnimationFrame(draw);
+    }
+    function draw() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (const p of parts) {
+        p.vy += .3; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.t++;
+        const hh = p.h * Math.abs(Math.cos(p.t * .1));
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.fillStyle = p.c; ctx.strokeStyle = "#1E1E1E"; ctx.lineWidth = 1.2;
+        ctx.fillRect(-p.w / 2, -hh / 2, p.w, hh); ctx.strokeRect(-p.w / 2, -hh / 2, p.w, hh);
+        ctx.restore();
+      }
+      parts = parts.filter((p) => p.y < innerHeight + 40 && p.t < 420);
+      if (parts.length) raf = requestAnimationFrame(draw); else { ctx.clearRect(0, 0, innerWidth, innerHeight); raf = 0; }
+    }
+
+    const s4 = scenes[3];
+    for (let i = 0; i < 18; i++) {
+      const c = document.createElement("i");
+      c.className = "confetti-piece";
+      const a = (i / 18) * Math.PI * 2;
+      c.style.setProperty("--x", Math.cos(a) * (110 + Math.random() * 110) + "px");
+      c.style.setProperty("--y", Math.sin(a) * (90 + Math.random() * 90) + "px");
+      c.style.setProperty("--r", Math.random() * 720 + "deg");
+      c.style.background = colors[i % 5];
+      s4.appendChild(c);
+    }
+  })();
+  </script>
 </body>
 </html>
