@@ -120,7 +120,7 @@
   function openSample() {
     show("app");
     $("wa-btn").href = waLink(`Hi Yenoh, about the website sample (${state.title}): ${location.href}`);
-    setDevice("desktop");
+    setDevice(screenType()); // the edge matches what the client is holding
     renderApproved();
     renderNotes();
     frame.src = FRAME_ROOT + "/";
@@ -423,7 +423,8 @@
     const c = numbered().find((x) => String(x.id) === li.dataset.id);
     if (!c) return;
     const same = (a, b) => a.replace(/\/index\.html$/, "/") === b.replace(/\/index\.html$/, "/");
-    const needDevice = c.view && c.view !== state.device && c.x != null;
+    const canSwitch = document.querySelector(".devices").offsetParent !== null; // no size switch on phones
+    const needDevice = canSwitch && c.view && c.view !== state.device && c.x != null;
     if (needDevice) setDevice(c.view);
     if (!same(c.page, state.page)) {
       frame.src = FRAME_ROOT + c.page;
