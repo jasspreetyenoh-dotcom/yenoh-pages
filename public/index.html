@@ -545,8 +545,7 @@
     .works-head h2.big { margin-bottom: 12px; font-size: clamp(36px, 4.6vw, 76px); }
     .stage-st { display: grid; height: clamp(430px, calc(100svh - 312px), 780px); position: relative; }
     .stage-st::after { content: ""; position: absolute; left: -50vw; right: -50vw; bottom: 0; border-bottom: 2px solid var(--ink); }
-    .street, .live { grid-area: 1 / 1; min-width: 0; min-height: 0; }
-    .street { display: flex; align-items: flex-end; gap: clamp(18px, 2.6vw, 44px); }
+    .street { min-width: 0; min-height: 0; display: flex; align-items: flex-end; gap: clamp(18px, 2.6vw, 44px); }
     .shop { --aw: var(--yellow); flex: 1 1 0; min-width: 0; height: var(--h, 100%); display: flex; flex-direction: column; position: relative; padding: 0; text-align: left; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 0 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .shop:focus-visible, .live-bar :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
     .shop-name { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 58px; padding: 8px 16px; font: 800 clamp(17px, 1.35vw, 21px)/1.1 var(--display); letter-spacing: -.02em; }
@@ -556,7 +555,7 @@
       --m: radial-gradient(25% 15px at 25% calc(100% - 15px), #000 97%, transparent) 0 0 / 64px 100% round, radial-gradient(25% 15px at 75% calc(100% - 15px), #000 97%, transparent) 0 0 / 64px 100% round, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 15px) no-repeat;
       -webkit-mask: var(--m); mask: var(--m); }
     .shop-win { flex: 1; min-height: 0; display: block; position: relative; overflow: hidden; margin: -17px 12px 0; border: 2px solid var(--ink); border-bottom: 0; background: var(--paper-2); }
-    .shop-win img { position: absolute; left: 0; top: 58px; width: 100%; height: calc(100% - 58px); object-fit: cover; object-position: 50% 0; }
+    .shop-win img { position: absolute; left: 0; top: 58px; width: 100%; height: calc(100% - 58px); object-fit: cover; object-position: 0 0; }
     .shutter { position: absolute; inset: 0; z-index: 1; border-bottom: 9px solid var(--ink); background: repeating-linear-gradient(0deg, #E8E4D9 0 11px, #CBC6B8 11px 13px); }
     .shutter::after { content: ""; position: absolute; left: 50%; bottom: 7px; width: 46px; height: 9px; margin-left: -23px; background: var(--yellow); border: 2px solid var(--ink); border-radius: 5px; }
     .shop .shutter { transform: translateY(0); transition: transform 2.4s cubic-bezier(.45, .05, .25, 1); }
@@ -566,16 +565,17 @@
     .street.in.settled .shop .shutter { transition: transform .9s var(--ease); transition-delay: 0s; }
     @media (hover: hover) { .street.in.settled .shop:hover .shutter { transform: translateY(calc(-100% + 34px)); } }
     /* the opened shop */
-    .live { --aw: var(--yellow); display: flex; flex-direction: column; visibility: hidden; position: relative; z-index: 3; background: #fff; color: var(--ink); border: 2px solid var(--ink); border-bottom: 0; border-radius: 14px 14px 0 0; }
-    .stage-st.open .live { visibility: visible; }
-    .stage-st.open .street { opacity: 0; visibility: hidden; transform: none; transition: opacity .9s ease-in-out, visibility 0s .9s; }
-    .live-bar { flex: none; display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 0 18px; }
+    .live { --aw: var(--yellow); position: fixed; inset: 0; width: 100%; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #fff; color: var(--ink); }
+    .live[open] { display: flex; flex-direction: column; }
+    .live::backdrop { background: none; }
+    html.shop-open { overflow: hidden; }
+    .live-bar { flex: none; display: flex; align-items: center; gap: 16px; min-height: 56px; padding: 0 clamp(12px, 2vw, 28px); }
     .live-bar b { font: 800 20px/1.1 var(--display); letter-spacing: -.02em; }
     .live-bar .addr { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; color: var(--ink-70); }
     .live-bar a { font-weight: 700; font-size: 15px; padding: 14px 4px; text-underline-offset: 3px; white-space: nowrap; }
     .live-bar [hidden] { display: none; }
-    .live .awn { margin: 0 -8px; }
-    .live-view { flex: 1; min-height: 0; position: relative; overflow: hidden; margin: -17px 12px 0; border: 2px solid var(--ink); border-bottom: 0; background: #fff; }
+    .live .awn { margin: 0; }
+    .live-view { flex: 1; min-height: 0; position: relative; overflow: hidden; margin-top: -17px; background: #fff; }
     .live-in { position: absolute; inset: 17px 0 0; overflow: hidden; }
     .live-in iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
     .live-in picture { position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .3s linear; }
@@ -583,16 +583,25 @@
     .live.running .live-in picture { opacity: 0; }
     .live .shutter { z-index: 2; }
     @media (max-width: 1000px) {
-      .stage-st { height: clamp(430px, 64svh, 640px); }
-      .street { margin-inline: calc(var(--pad) * -1); padding-inline: calc(var(--pad) + 8px); gap: 34px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: calc(var(--pad) + 8px); scrollbar-width: none; overscroll-behavior-x: contain; }
-      .street::-webkit-scrollbar { display: none; }
-      .shop { flex: 0 0 clamp(236px, 68vw, 300px); scroll-snap-align: start; }
+      .stage-st { height: clamp(430px, 58svh, 560px); }
+      .street { gap: 22px; }
+      .shop-name { flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; min-height: 84px; padding: 9px 12px; font-size: 17px; }
+      .shop-win { margin-inline: 7px; }
     }
     @media (max-width: 760px) {
-      .live-bar { gap: 12px; padding: 0 12px; } .live-bar b { flex: 1; min-width: 0; font-size: 18px; }
+      /* two by two: every shop is on screen, nothing to swipe */
+      .stage-st { height: auto; }
+      .stage-st::after { display: none; }
+      .street { display: grid; grid-template-columns: 1fr 1fr; align-items: end; gap: 26px 24px; padding-inline: 6px; }
+      .shop { height: clamp(250px, 36svh, 330px); }
+      .shop::after { content: ""; position: absolute; left: -100vw; right: -100vw; bottom: 0; border-bottom: 2px solid var(--ink); }
+      .shop-name { font-size: 16px; }
+      .live-bar { gap: 14px; min-height: 60px; } .live-bar .btn { min-height: 40px; padding: 8px 16px; font-size: 14px; } .live-bar b { flex: 1; min-width: 0; font-size: 18px; }
       .live-bar .addr { display: none; }
-      .live-view { margin-inline: 6px; }
+      .live .awn { height: 30px; }
     }
+
+    @media (max-height: 480px) { .live-bar { min-height: 48px; } .live .awn { height: 26px; } }
 
     /* ---------- PRIVATE ---------- */
     .locks { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 1.6vw, 26px); margin-top: clamp(36px, 6vh, 70px); }
@@ -1084,7 +1093,7 @@
             <span class="shop-win"><img src="/work/brampton-immigration-phone.webp" alt="" loading="lazy"><span class="shutter"></span></span>
           </button>
         </div>
-        <div class="live" id="live" role="group" aria-label="Opened website">
+        <dialog class="live" id="live" aria-labelledby="live-name">
           <div class="live-bar">
             <b id="live-name"></b>
             <span class="addr" id="live-addr"></span>
@@ -1093,10 +1102,10 @@
           </div>
           <span class="awn"></span>
           <div class="live-view">
-            <div class="live-in" id="live-view"><picture><source media="(max-width: 760px)" id="live-src"><img id="live-img" alt=""></picture></div>
+            <div class="live-in" id="live-view"><picture><source media="(max-aspect-ratio: 1/1)" id="live-src"><img id="live-img" alt=""></picture></div>
             <span class="shutter" id="live-shutter"></span>
           </div>
-        </div>
+        </dialog>
       </div>
     </div>
   </section>
@@ -1441,21 +1450,26 @@
 
 
     /* ---------- real websites: tap a shop, its shutter rolls up on the working site ---------- */
-    const stageSt = $("#stage-st"), street = $("#street"), live = $("#live"), liveView = $("#live-view"), liveStop = $("#live-stop"), liveShutter = $("#live-shutter");
+    const street = $("#street"), live = $("#live"), liveView = $("#live-view"), liveStop = $("#live-stop"), liveShutter = $("#live-shutter");
     let shop = null, frameEl = null, shopBusy = false;
-    // laid out at a normal computer or phone width, then scaled to fit
+    // the site gets the real screen width; very narrow phones are scaled a touch
     const fitLive = () => {
       if (!frameEl) return;
-      const w = liveView.clientWidth, h = liveView.clientHeight, base = Math.max(innerWidth > 760 ? 1280 : 390, w), z = w / base;
+      const w = liveView.clientWidth, h = liveView.clientHeight, base = Math.max(390, w), z = w / base;
       frameEl.style.width = base + "px"; frameEl.style.height = Math.ceil(h / z) + "px"; frameEl.style.transform = `scale(${z})`;
     };
     // the opened shop starts as the size of the small one it grew from
     const shopClip = () => {
       const a = live.getBoundingClientRect(), b = shop.getBoundingClientRect(), n = (v) => Math.max(0, Math.round(v));
-      return `inset(${n(b.top - a.top)}px ${n(a.right - b.right)}px 0px ${n(b.left - a.left)}px round 14px 14px 0 0)`;
+      return `inset(${n(b.top - a.top)}px ${n(a.right - b.right)}px ${n(a.bottom - b.bottom)}px ${n(b.left - a.left)}px round 14px 14px 0 0)`;
     };
-    const FULL = "inset(0px -10px 0px -10px round 0px)", UP = "translateY(-102%)", DOWN = "translateY(0)";
+    const FULL = "inset(0px 0px 0px 0px round 0px)", UP = "translateY(-102%)", DOWN = "translateY(0)";
     const animShop = (el, frames, duration, easing) => el.animate(frames, { duration: reduce ? 1 : duration, easing, fill: "forwards" }).finished;
+    // the page behind stays still while a shop is open
+    const holdPage = (on) => {
+      document.body.style.paddingRight = on ? innerWidth - document.documentElement.clientWidth + "px" : "";
+      document.documentElement.classList.toggle("shop-open", on);
+    };
     async function openShop(b) {
       if (shopBusy || shop) return;
       shopBusy = true; shop = b;
@@ -1466,9 +1480,11 @@
       $("#live-open").hidden = concept; $("#live-open").href = b.dataset.url;
       $("#live-src").srcset = `/work/${b.dataset.img}-phone.webp`; $("#live-img").src = `/work/${b.dataset.img}.webp`;
       live.classList.remove("running");
-      stageSt.classList.add("open");
+      holdPage(true);
+      live.showModal(); liveStop.focus({ preventScroll: true });
       animShop(liveShutter, { transform: [DOWN, DOWN] }, 1);
       await animShop(live, { clipPath: [shopClip(), FULL] }, 1300, "cubic-bezier(.6, 0, .2, 1)");
+      if (shop !== b) return;
       const f = frameEl = document.createElement("iframe");
       f.title = name + (concept ? " design concept" : " website, live");
       // no allow-forms: people trying the site here must not send the client fake enquiries
@@ -1477,25 +1493,27 @@
       f.addEventListener("load", () => { if (f === frameEl) live.classList.add("running"); });
       f.src = b.dataset.url;
       liveView.prepend(f); fitLive();
-      liveStop.focus({ preventScroll: true });
       await animShop(liveShutter, { transform: [DOWN, UP] }, 2200, "cubic-bezier(.45, .05, .25, 1)");
-      shopBusy = false;
+      if (shop === b) shopBusy = false;
     }
     async function closeShop() {
       if (shopBusy || !shop) return;
       shopBusy = true;
       await animShop(liveShutter, { transform: [UP, DOWN] }, 1300, "cubic-bezier(.45, .05, .25, 1)");
-      frameEl.remove(); frameEl = null;
-      const done = animShop(live, { clipPath: [FULL, shopClip()] }, 1100, "cubic-bezier(.6, 0, .2, 1)");
-      await done;
-      stageSt.classList.remove("open");
-      const b = shop; shop = null; shopBusy = false;
-      b.focus({ preventScroll: true });
+      frameEl?.remove(); frameEl = null;
+      if (shop) await animShop(live, { clipPath: [FULL, shopClip()] }, 1100, "cubic-bezier(.6, 0, .2, 1)");
+      if (live.open) live.close();
     }
+    live.addEventListener("close", () => {
+      const b = shop;
+      frameEl?.remove(); frameEl = null; shop = null; shopBusy = false;
+      holdPage(false);
+      b?.focus({ preventScroll: true });
+    });
     $$(".shop", street).forEach((b) => b.addEventListener("click", () => openShop(b)));
     liveStop.addEventListener("click", closeShop);
-    live.addEventListener("keydown", (e) => { if (e.key === "Escape") closeShop(); });
-    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => street.classList.add("settled"), 4600); } }, { threshold: .2 }).observe(stageSt);
+    live.addEventListener("cancel", (e) => { e.preventDefault(); closeShop(); });
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => street.classList.add("settled"), 4600); } }, { threshold: .2 }).observe(street);
     addEventListener("resize", fitLive);
 
     /* ---------- enquiry form: writes the message, WhatsApp sends it ---------- */
