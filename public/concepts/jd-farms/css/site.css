@@ -57,12 +57,14 @@ dl{margin-top:26px}dl div{display:grid;grid-template-columns:130px 1fr;gap:18px;
 @media(max-width:860px){
  .top{height:64px}.logo{font-size:18px;gap:8px}.logo img{width:62px}.top nav{gap:16px}.top nav a[href$="#farm"]{display:none}
  .head{grid-template-columns:minmax(0,1fr)}.head p{font-size:17px}.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 14px}.card{grid-column:span 1}.card.wide,.card:last-child{grid-column:1/-1}.card .pic{height:auto;aspect-ratio:.86}.card.wide .pic,.card:last-child .pic{aspect-ratio:1.1}.card:not(.wide):not(:last-child) .cap{display:block}.card:not(.wide):not(:last-child) .btn{margin-top:12px;width:100%}h3{font-size:19px}.cap p{font-size:15px;line-height:1.4}
- .reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding:20px;scrollbar-width:none;gap:14px}.reels button{flex:0 0 76%;scroll-snap-align:start}
+ .reels{gap:22px 14px}
  .how ol{grid-template-columns:minmax(0,1fr)}.how .btn{width:100%}.foot{grid-template-columns:1fr 1fr}.foot>div,.foot p{grid-column:1/-1}
  .detail{grid-template-columns:minmax(0,1fr);padding-top:64px}.shot img{position:static;height:auto;aspect-ratio:1;max-height:62svh}.info{padding:30px 20px 60px}.info .btn{flex:1}.more{grid-template-columns:1fr 1fr;gap:26px 14px}dl div{grid-template-columns:104px 1fr}
  .orderpage{grid-template-columns:minmax(0,1fr);padding-block:96px 80px;gap:36px}.sum{position:static;padding:24px 20px}
 }
 @media(max-width:430px){.top nav:has([data-count]:not([hidden])) a[href$="#products"]{display:none}}
+@media(max-height:440px) and (min-aspect-ratio:4/5){.tour{display:none}}
+@media(max-width:640px){.farm .block{padding-block:56px}.farm .head{margin-bottom:26px}.reels{grid-template-columns:1fr 1fr}.reels button:first-child{grid-column:1/-1}.reels button:first-child img{aspect-ratio:1.15;object-position:50% 40%}.reels button:not(:first-child) img{aspect-ratio:.9}.reels span{margin-top:10px;font-size:16px;line-height:1.3}}
 @media(max-width:520px){.fields{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:62px 1fr auto;gap:14px}.pick .pic{width:62px;height:62px}.step button{width:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 
